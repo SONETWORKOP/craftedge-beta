@@ -136,6 +136,13 @@
 #define NL_NIGHT_CLOUD_COL   vec3(0.55,0.75,0.88)    // halka cyan night clouds
 #define NL_NIGHT_CLOUD_BLEND 0.65  // raat me kitna cyan mix ho
 #define NL_NIGHT_SKY_BRIGHTNESS 1.0
+
+/* Night sky band - dusty band only, no galaxy texture/stars */
+#define NL_NIGHT_BAND
+#define NL_NIGHT_BAND_WIDTH 2.2    // 1.0 thin line ~ 3.0 wide band
+#define NL_NIGHT_BAND_POWER 1.0    // 0.3 subtle ~ 1.2 strong
+#define NL_NIGHT_BAND_COL vec3(0.44,0.18,0.30)      // display-space deep plum
+#define NL_NIGHT_BAND_GLOW_COL vec3(0.22,0.08,0.20) // display-space soft glow
 #define NL_RAIN_ZENITH_COL   vec3(0.47,0.51,0.56)
 #define NL_RAIN_HORIZON_COL  vec3(0.30,0.48,0.70)
 
@@ -357,8 +364,8 @@
 #define NL_GODRAY_SENSITIVITY   1.1 // halke rays threshold (kam = zyada rays)
 
 /* Ground reflection - reflective wet ground (beta) */
-#define NL_NO_GROUND_REFL              // [toggle] disable ground/rain reflections only
-#define NL_GROUND_REFL 0.3              // reflection strength (beta: 0.3)
+//#define NL_NO_GROUND_REFL            // [toggle] disable ground/rain reflections only
+#define NL_GROUND_REFL 0.18             // reflection strength (beta: 0.3)
 #define NL_GROUND_RAIN_WETNESS 1.2     // puddle reflections while raining
 #define NL_GROUND_RAIN_PUDDLES 0.9     // more scattered, natural puddle shapes
 
