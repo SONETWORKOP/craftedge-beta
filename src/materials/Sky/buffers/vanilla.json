@@ -1,0 +1,20 @@
+{
+  "name": "vanilla",
+  "reg1": 0,
+  "reg2": 0,
+  "type": "texture2D",
+  "precision": "lowp",
+  "access": "readonly",
+  "texture_format": "",
+  "default_texture": "",
+  "unordered_access": false,
+  "always_one": 1,
+  "texture_path": "textures/newb/vanilla1",
+  "sampler_state": {
+    "filter": "Bilinear",
+    "wrapping": "Repeat"
+  },
+  "custom_type_info": {},
+  "register_slot": 0,
+  "binding_slot": 0
+}

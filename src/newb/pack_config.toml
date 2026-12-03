@@ -77,3 +77,11 @@ materials = ["RenderChunk", "Sky"]
 description = '''
 Realistic Clouds (Default)
 '''
+
+[[subpack]]
+define = "NEW_CLOUD"
+materials = ["Sky"]
+description = '''
+new cloud
+Download/clouds sky-dome clouds.
+'''

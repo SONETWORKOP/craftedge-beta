@@ -377,9 +377,9 @@
 #define NL_MOON_TILT       90.0 // 0.0 no tilt ~ 90.0 tilt of 90 degrees
 
 /* Godrays - strong volumetric light shafts (beta) */
-#define NL_GODRAY 0.12 // [toggle] 0.1 subtle ~ 0.8 strong
-#define NL_GODRAY_MULTIPLICATOR 1.0 // final tez (1.0 normal)
-#define NL_GODRAY_SENSITIVITY   0.05 // halke rays threshold (kam = zyada rays)
+#define NL_GODRAY 0.15 // [toggle] 0.1 subtle ~ 0.8 strong
+#define NL_GODRAY_MULTIPLICATOR 1.8 // final tez (1.0 normal)
+#define NL_GODRAY_SENSITIVITY   1.0 // halke rays threshold (kam = zyada rays)
 
 /* Ground reflection - reflective wet ground (beta) */
 //#define NL_NO_GROUND_REFL            // [toggle] disable ground/rain reflections only
@@ -430,10 +430,10 @@
 #define NL_SKY_NOON_EDGE      vec3(0.4902,0.6275,0.7216)*1.25
 #define NL_SKY_SUNSET_HORIZON vec3(1.0,0.55,0.2)
 #define NL_SKY_SUNSET_EDGE    vec3(1.0,0.5,0.2)
-#define NL_SKY_SUNRISE_MIX 0.65
-#define NL_SKY_SUNRISE_ZENITH  vec3(0.55,0.27,0.78)
-#define NL_SKY_SUNRISE_HORIZON vec3(3.3,0.95,1.05)
-#define NL_SKY_SUNRISE_EDGE    vec3(3.8,1.45,1.35)
+#define NL_SKY_SUNRISE_MIX 0.85
+#define NL_SKY_SUNRISE_ZENITH  vec3(1.00,0.50,0.10)
+#define NL_SKY_SUNRISE_HORIZON vec3(3.60,2.20,0.55)
+#define NL_SKY_SUNRISE_EDGE    vec3(4.20,2.70,0.70)
 
 /* Sunrise/sunset darkness */
 #define NL_DUSK_DARKEN                 // [toggle] darken sky at sunrise/sunset
@@ -592,6 +592,16 @@
 #ifdef EDITOR_CLOUDS
   #undef NL_CLOUD_TYPE
   #define NL_CLOUD_TYPE 2
+#endif
+
+/* Download/clouds sky-dome clouds (new cloud subpack) */
+#ifdef NEW_CLOUD
+  #undef NL_CLOUD_TYPE
+  #define NL_CLOUD_TYPE 2
+  #define NL_CLOUD_TYPE2_HEIGHT_OFFSET 13.5
+  #define NL_CLOUD_TYPE2_LAYERS 10
+  #define NL_CLOUD_TYPE2_LOOP_SPACING 1.01
+  #define NL_CLOUD_TYPE2_SHADE_INTENSITY 0.25
 #endif
 
 /* Naresh Ultra clouds - heavy soft cloud layer + cirrus */
