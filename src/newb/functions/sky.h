@@ -8,6 +8,7 @@
 
 struct nl_skycolor {
   vec3 zenith;
+  vec3 upper;
   vec3 horizon;
   vec3 horizonEdge;
 };
@@ -36,6 +37,7 @@ nl_skycolor nlEndSkyColors(nl_environment env) {
   s.zenith = getEndZenithCol();
   s.horizon = getEndHorizonCol();
   s.horizonEdge = s.horizon;
+  s.upper = mix(s.zenith, s.horizon, 0.5);
   return s;
 }
 
@@ -65,6 +67,7 @@ nl_skycolor nlHspeSkyColors(nl_environment env) {
   s.horizonEdge = nlHspeLin(s.horizonEdge);
   s.horizon = nlHspeLin(s.horizon);
   s.zenith = nlHspeLin(s.zenith);
+  s.upper = mix(s.zenith, s.horizon, 0.5);
   return s;
 }
 
@@ -114,6 +117,7 @@ nl_skycolor nlOverworldSkyColors(nl_environment env) {
   s.horizon = mix(s.horizon, NL_RAIN_HORIZON_COL*hh, rainMix);
   s.horizonEdge = mix(s.horizonEdge, s.horizon, env.rainFactor);
   #endif
+  s.upper = mix(s.zenith, s.horizon, 0.5);
 
   // Fixed YSS sky accents: noon palette and sunrise/sunset horizon.
   #ifdef NL_SKY_ACCENTS
@@ -124,6 +128,7 @@ nl_skycolor nlOverworldSkyColors(nl_environment env) {
       s.zenith = mix(s.zenith, nlYssToLinear(NL_SKY_NOON_ZENITH), noon);
       s.horizon = mix(s.horizon, nlYssToLinear(NL_SKY_NOON_HORIZON), noon);
       s.horizonEdge = mix(s.horizonEdge, nlYssToLinear(NL_SKY_NOON_EDGE), noon);
+      s.upper = mix(s.zenith, s.horizon, 0.5);
     }
 
     float sunrise = (1.0 - smoothstep(0.0, 0.4, abs(env.dayFactor))) * (1.0 - env.sunsetSide);
@@ -132,6 +137,7 @@ nl_skycolor nlOverworldSkyColors(nl_environment env) {
       s.zenith = mix(s.zenith, NL_SKY_SUNRISE_ZENITH, sunrise);
       s.horizon = mix(s.horizon, NL_SKY_SUNRISE_HORIZON, sunrise);
       s.horizonEdge = mix(s.horizonEdge, NL_SKY_SUNRISE_EDGE, sunrise);
+      s.upper = mix(s.upper, NL_SKY_SUNRISE_UPPER, sunrise);
     }
 
     float sunset = (1.0 - smoothstep(0.0, 0.4, abs(env.dayFactor))) * env.sunsetSide;
@@ -139,6 +145,7 @@ nl_skycolor nlOverworldSkyColors(nl_environment env) {
     if (sunset > 0.0001) {
       s.horizon = mix(s.horizon, nlYssToLinear(NL_SKY_SUNSET_HORIZON), sunset);
       s.horizonEdge = mix(s.horizonEdge, nlYssToLinear(NL_SKY_SUNSET_EDGE), sunset);
+      s.upper = mix(s.zenith, s.horizon, 0.5);
     }
   }
   #endif
@@ -148,6 +155,7 @@ nl_skycolor nlOverworldSkyColors(nl_environment env) {
     s.zenith = mix(NL_UNDERWATER_FOG_GAIN*underwaterFog, underwaterFog*zh, NL_UNDERWATER_FOG_MIX);
     s.horizon = mix(NL_UNDERWATER_FOG_GAIN*underwaterFog, underwaterFog*hh, NL_UNDERWATER_FOG_MIX);
     s.horizonEdge = s.horizon;
+    s.upper = mix(s.zenith, s.horizon, 0.5);
   }
 
   return s;
@@ -183,7 +191,10 @@ vec3 renderOverworldSky(nl_skycolor skyCol, nl_environment env, vec3 viewDir, bo
   float skyline = clamp((0.325 - viewDir.y)/0.325, 0.0, 1.0);
   skyline *= skyline;
   float farF = clamp(1.0 - viewDir.y, 0.0, 1.0);
-  vec3 sky = mix(mix(skyCol.zenith, skyCol.horizon, farF), skyCol.horizonEdge, skyline);
+  vec3 upperGrad = mix(skyCol.zenith, skyCol.upper, clamp(farF*2.0, 0.0, 1.0));
+  vec3 lowerGrad = mix(skyCol.upper, skyCol.horizon, clamp(farF*2.0 - 1.0, 0.0, 1.0));
+  vec3 baseGrad = mix(upperGrad, lowerGrad, step(0.5, farF));
+  vec3 sky = mix(baseGrad, skyCol.horizonEdge, skyline);
   sky *= 1.0 + NL_HSPE_SUN_GLOW*(2.0*mg8 + 7.0*mg8*mg8)*mask;
 
   if (!isSkyPlane) {

@@ -431,13 +431,14 @@
 #define NL_SKY_SUNSET_HORIZON vec3(1.0,0.55,0.2)
 #define NL_SKY_SUNSET_EDGE    vec3(1.0,0.5,0.2)
 #define NL_SKY_SUNRISE_MIX 0.85
-#define NL_SKY_SUNRISE_ZENITH  vec3(1.00,0.50,0.10)
-#define NL_SKY_SUNRISE_HORIZON vec3(3.60,2.20,0.55)
-#define NL_SKY_SUNRISE_EDGE    vec3(4.20,2.70,0.70)
+#define NL_SKY_SUNRISE_ZENITH  vec3(0.22,0.16,0.34)
+#define NL_SKY_SUNRISE_UPPER   vec3(0.75,0.28,0.22)
+#define NL_SKY_SUNRISE_HORIZON vec3(1.80,0.72,0.22)
+#define NL_SKY_SUNRISE_EDGE    vec3(2.20,1.25,0.48)
 
 /* Sunrise/sunset darkness */
 #define NL_DUSK_DARKEN                 // [toggle] darken sky at sunrise/sunset
-#define NL_DUSK_DARKNESS 0.35          // 0.0 black ~ 1.0 unchanged
+#define NL_DUSK_DARKNESS 0.25          // 0.0 black ~ 1.0 unchanged
 
 /* Naresh sunrise/sunset test - sirf dawn/dusk sky + horizon fog badalta hai */
 #define NL_NARESH_SKY                 // [toggle] Naresh-style sunset/sunrise sky and fog
