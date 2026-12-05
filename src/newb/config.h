@@ -56,7 +56,7 @@
 #define NL_END_AMBIENT    vec3(1.98,1.25,2.3)
 
 /* Sun/moon light color */
-#define NL_DAWN_SUNLIGHT_COL   vec3(1.0,0.4,0.1)   // original HSPE sunrise sunlight
+#define NL_DAWN_SUNLIGHT_COL   vec3(1.0,0.48,0.48) // sunrise/sunset sunlight tint
 #define NL_NOON_SUNLIGHT_COL   vec3(1.0,0.75,0.57)
 #define NL_NIGHT_MOONLIGHT_COL vec3(0.004,0.01,0.07)
 
@@ -73,7 +73,7 @@
 // sun light color
 #define NL_HSPE_LIGHT_DAY    vec3(1.4,1.2,1.1)
 #define NL_HSPE_LIGHT_NIGHT  vec3(0.09,0.16,0.30)
-#define NL_HSPE_LIGHT_DUSK   vec3(1.3,1.1,0.6)
+#define NL_HSPE_LIGHT_DUSK   vec3(1.0,0.48,0.48)
 #define NL_HSPE_LIGHT_DRAIN  vec3(0.8,0.8,0.8)
 #define NL_HSPE_LIGHT_NRAIN  vec3(0.4,0.4,0.4)
 
@@ -101,7 +101,7 @@
 #define NL_NARESH_FOG_SKY_CURVE_BASE 0.04 // Naresh fog colour floor
 #define NL_NARESH_FOG_SKY_CURVE_SCALE 0.96 // Naresh fog colour sky-curve strength
 #define NL_SUNRISE_FOG_MIX 0.25           // sunrise haze blend strength
-#define NL_SUNRISE_FOG_COL vec3(0.72,0.48,0.82) // sunrise haze colour
+#define NL_SUNRISE_FOG_COL vec3(0.68,0.32,0.43) // sunrise haze colour
 #define NL_SUNSET_GLOW_SENSITIVITY 3.0    // sunset red-blue cue strength
 #define NL_RAIN_FOG_DIST_FADE 2.0         // rain ripple fog distance multiplier
 #define NL_RAIN_FOG_DIST_POWER 2.0        // rain ripple fog fade curve
@@ -433,10 +433,10 @@
 #define NL_SKY_SUNSET_HORIZON vec3(1.0,0.55,0.2)
 #define NL_SKY_SUNSET_EDGE    vec3(1.0,0.5,0.2)
 #define NL_SKY_SUNRISE_MIX 0.85
-#define NL_SKY_SUNRISE_ZENITH  vec3(0.42,0.18,0.68)
-#define NL_SKY_SUNRISE_UPPER   vec3(0.68,0.25,0.65)
-#define NL_SKY_SUNRISE_HORIZON vec3(0.90,0.32,0.58)
-#define NL_SKY_SUNRISE_EDGE    vec3(1.00,0.48,0.62)
+#define NL_SKY_SUNRISE_ZENITH  vec3(0.16,0.27,0.52)
+#define NL_SKY_SUNRISE_UPPER   vec3(0.38,0.36,0.62)
+#define NL_SKY_SUNRISE_HORIZON vec3(0.68,0.32,0.43)
+#define NL_SKY_SUNRISE_EDGE    vec3(0.68,0.32,0.43)
 
 /* Sunrise/sunset darkness */
 #define NL_DUSK_DARKEN                 // [toggle] darken sky at sunrise/sunset

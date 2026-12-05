@@ -174,6 +174,7 @@ void main() {
       if (nrsDusk > 0.001) {
         vec3 nrsFog = nlNrsHorizonColor(-viewDir, env.sunDir, env.rainFactor);
         nrsFog *= NL_NARESH_FOG_SKY_CURVE_BASE + NL_NARESH_FOG_SKY_CURVE_SCALE*nlNrsSkyCurve(uv1.y);
+        nrsFog = mix(nrsFog, NL_SUNRISE_FOG_COL, (1.0 - env.sunsetSide)*0.85);
         fogColor.rgb = mix(fogColor.rgb, nrsFog, nrsDusk);
       }
     }

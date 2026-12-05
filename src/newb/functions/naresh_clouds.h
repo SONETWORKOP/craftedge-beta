@@ -20,7 +20,7 @@ void nlNrsCloudLight(nl_environment env, out vec3 L, out vec3 Lcol, out vec3 amb
   if (S.y > -0.04) {
     L = S;
     float t = smoothstep(0.0, 0.5, S.y);
-    vec3 c = mix(vec3(1.0, 0.38, 0.12), vec3(1.10, 0.98, 0.84), t);
+    vec3 c = mix(NL_DAWN_SUNLIGHT_COL, vec3(1.10, 0.98, 0.84), t);
     Lcol = c*(NL_NARESH_CLOUD_SUN_POWER*smoothstep(-0.04, 0.16, S.y));
   } else {
     L = -S;
