@@ -31,8 +31,7 @@
 #define NL_TONEMAP_TYPE 5              // 1:Exponential, 2:Reinhard, 3:Extended Reinhard, 4:ACES, 5:HSPE ACES, 6:HSPE Filmic
 #define NL_GAMMA 2.0                   // 0.3 low ~ 2.0 high (HSPE uses 2.0)
 //#define NL_EXPOSURE 1.3              // [toggle] 0.5 dark ~ 3.0 bright
-#define NL_SATURATION 1.28             // [toggle] 0.0 grayscale ~ 4.0 super saturated (HSPE block saturation)
-#define NL_CONTRAST 1.06
+#define NL_SATURATION 1.20             // [toggle] 0.0 grayscale ~ 4.0 super saturated (HSPE block saturation)
 //#define NL_TINT                      // [toggle] enable light/dark tone tinting
 #define NL_TINT_LOW  vec3(0.3,0.5,1.4) // color tint for dark tone
 #define NL_TINT_HIGH vec3(1.4,0.7,0.3) // color tint for light tone
@@ -40,9 +39,11 @@
 /* Lighting */
 #define NL_SUNLIGHT_INTENSITY   3.3  // 1.0 weak ~ 5.0 bright
 #define NL_TORCHLIGHT_INTENSITY 1.0  // 0.5 weak ~ 3.0 bright
-#define NL_SHADOW_INTENSITY     0.9  // 0.0 no shadow ~ 1.0 strong shadow
+#define NL_SHADOW_INTENSITY     0.95 // 0.0 no shadow ~ 1.0 strong shadow
 #define NL_SHADOW_QUALITY_STEPS       // [toggle] 1.16-style fine shadow gradient steps
 #define NL_MIN_LIGHTING_BOOST   1.5  // 1.0 minimal lighting boost for dark areas ~ 3.0 brighter dark areas
+#define NL_NOON_LIGHT_BOOST     1.15 // noon-only direct sunlight boost
+#define NL_NOON_LIGHT_TINT vec3(1.06,1.00,0.92) // noon-only warm highlight tint
 //#define NL_BLINKING_TORCH  // [toggle] flickering light
 #define NL_CLOUD_SHADOW      // [toggle] cloud shadow (simple clouds only)
 
@@ -57,7 +58,7 @@
 
 /* Sun/moon light color */
 #define NL_DAWN_SUNLIGHT_COL   vec3(1.0,0.4,0.1)   // original HSPE sunrise sunlight
-#define NL_NOON_SUNLIGHT_COL   vec3(1.0,0.75,0.57)
+#define NL_NOON_SUNLIGHT_COL   vec3(1.0,0.70,0.48)
 #define NL_NIGHT_MOONLIGHT_COL vec3(0.004,0.01,0.07)
 
 /* Torch colors */
@@ -71,7 +72,7 @@
 #define NL_HSPE_LIGHT                // [toggle] use HSPE light/shadow/torch colors
 
 // sun light color
-#define NL_HSPE_LIGHT_DAY    vec3(1.4,1.2,1.1)
+#define NL_HSPE_LIGHT_DAY    vec3(1.5,1.26,1.02)
 #define NL_HSPE_LIGHT_NIGHT  vec3(0.09,0.16,0.30)
 #define NL_HSPE_LIGHT_DUSK   vec3(1.3,1.1,0.6)
 #define NL_HSPE_LIGHT_DRAIN  vec3(0.8,0.8,0.8)
@@ -426,16 +427,16 @@
 #define NL_SKY_ACCENTS                // [toggle] noon + sunrise/sunset sky accents
 #define NL_SKY_NOON_MIX 1.0           // 0.0 HSPE day sky ~ 1.0 YSS noon colours
 #define NL_SKY_SUNSET_MIX 1.0         // strength of the YSS sunrise/sunset horizon
-#define NL_SKY_NOON_ZENITH    vec3(0.2525,0.3843,0.5247)*1.1
-#define NL_SKY_NOON_HORIZON   vec3(0.5686,0.6667,0.7059)*1.1
-#define NL_SKY_NOON_EDGE      vec3(0.4902,0.6275,0.7216)*1.25
+#define NL_SKY_NOON_ZENITH    vec3(0.22,0.38,0.62)*1.1
+#define NL_SKY_NOON_HORIZON   vec3(0.52,0.68,0.82)*1.1
+#define NL_SKY_NOON_EDGE      vec3(0.44,0.64,0.86)*1.25
 #define NL_SKY_SUNSET_HORIZON vec3(1.0,0.55,0.2)
 #define NL_SKY_SUNSET_EDGE    vec3(1.0,0.5,0.2)
 #define NL_SKY_SUNRISE_MIX 0.85
-#define NL_SKY_SUNRISE_ZENITH  vec3(0.48,0.16,0.72)
-#define NL_SKY_SUNRISE_UPPER   vec3(0.78,0.24,0.68)
-#define NL_SKY_SUNRISE_HORIZON vec3(1.00,0.32,0.48)
-#define NL_SKY_SUNRISE_EDGE    vec3(1.25,0.48,0.32)
+#define NL_SKY_SUNRISE_ZENITH  vec3(0.42,0.18,0.68)
+#define NL_SKY_SUNRISE_UPPER   vec3(0.68,0.25,0.65)
+#define NL_SKY_SUNRISE_HORIZON vec3(0.90,0.32,0.58)
+#define NL_SKY_SUNRISE_EDGE    vec3(1.00,0.48,0.62)
 
 /* Sunrise/sunset darkness */
 #define NL_DUSK_DARKEN                 // [toggle] darken sky at sunrise/sunset

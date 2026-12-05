@@ -118,12 +118,18 @@ vec3 nlLighting(
       shadow *= 0.3 + 0.7*smoothstep(0.6, 0.0, cmask);
     #endif
 
+    float noonLight = smoothstep(0.35, 0.85, env.dayFactor);
+    float noonLightBoost = mix(1.0, NL_NOON_LIGHT_BOOST, noonLight);
+    vec3 noonLightTint = mix(vec3_splat(1.0), NL_NOON_LIGHT_TINT, noonLight);
+
     if (hspeOn) {
       // hspe light and shadow
       light = mix(hspeShadow, hspeLight, clamp(shadow*sunLightAttenuation, 0.0, 1.0));
+      light *= noonLightBoost*noonLightTint;
     } else {
       // direct light from top
       light = (NL_SUNLIGHT_INTENSITY*shadow*sunLightAttenuation)*sunLightTint(env.dayFactor, env.rainFactor);
+      light *= noonLightBoost*noonLightTint;
 
       // sky ambient
       vec3 ambient = skycol.horizon + skycol.zenith;
@@ -236,6 +242,8 @@ vec3 nlEntityLighting(nl_skycolor skycol, nl_environment env, vec3 pos, vec4 nor
 
     // direct light from top
     light = (NL_SUNLIGHT_INTENSITY*l*sunLightAttenuation)*sunLightTint(env.dayFactor, env.rainFactor);
+    float noonLight = smoothstep(0.35, 0.85, env.dayFactor);
+    light *= mix(1.0, NL_NOON_LIGHT_BOOST, noonLight)*mix(vec3_splat(1.0), NL_NOON_LIGHT_TINT, noonLight);
     vec3 N = normalize(mul(world, normal)).xyz;
     light *= 0.9 + max(N.y, 0.0);
 
