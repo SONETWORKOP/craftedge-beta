@@ -62,7 +62,7 @@ void main() {
       // saturation push so clouds keep sky-blue shadowing instead of flat grey
       float cLum = dot(color.rgb, vec3(0.299,0.587,0.114));
       color.rgb = mix(vec3_splat(cLum), color.rgb, 1.12);
-      color.rgb = nlSkyCloudTint(color.rgb, skycol.horizon, env.dayFactor, rain);
+      color.rgb = nlSkyCloudTintAt(skycol, color.rgb, normalize(worldPos - ViewPositionAndTime.xyz), env.dayFactor, rain);
       color.rgb = colorCorrection(color.rgb);
       color.a = NL_CLOUD0_OPACITY * fog_fade(worldPos.xyz);
 
@@ -106,11 +106,11 @@ void main() {
         #endif
 
         color.a *= fade;
-        color.rgb = nlSkyCloudTint(color.rgb, skycol.horizon, env.dayFactor, rain);
+        color.rgb = nlSkyCloudTintAt(skycol, color.rgb, approxViewDir, env.dayFactor, rain);
         color.rgb = colorCorrection(color.rgb);
       #else // NL_CLOUD_TYPE 2
         v_fogColor = FogColor.rgb;
-        v_color1 = vec4(skycol.zenith, rain);
+        v_color1 = vec4(nlSkyTransition(skycol, normalize(worldPos - ViewPositionAndTime.xyz)), rain);
         v_color2 = vec4(skycol.horizonEdge, ViewPositionAndTime.w);
         color = vec4(worldPos, fade);
       #endif 
@@ -134,7 +134,7 @@ void main() {
 
     v_fogColor = FogColor.rgb;
     v_color0 = vec4(worldPos, h*h);
-    v_color1 = vec4(skycol.zenith, rain);
+    v_color1 = vec4(nlSkyTransition(skycol, normalize(worldPos)), rain);
     v_color2 = vec4(skycol.horizonEdge, ViewPositionAndTime.w);
     gl_Position = apos;
   #endif

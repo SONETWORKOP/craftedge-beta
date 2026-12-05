@@ -81,14 +81,14 @@ void main() {
       float cloudAlpha = smoothstep(0.0, 0.55, cloudNoise.r);
       float internalShadow = smoothstep(0.0, 1.0, cloudNoise.r);
 
+      // Cloud colours follow the sky transition at the cloud's direction.
+      vec3 skyTint = max(v_color1.rgb, vec3(0.06, 0.08, 0.12));
       vec3 dayColor = vec3(2.0, 2.0, 2.0);
-      vec3 peachColor = vec3(1.5, 0.75, 0.65);
+      vec3 peachColor = skyTint * 2.1 + vec3(0.05, 0.02, 0.03);
 
-      // Night clouds sky se hi rang lete hain (zenith + horizonEdge).
-      vec3 nightSky = mix(v_color1.rgb, v_color2.rgb, 0.50);
-      vec3 nightColor = nightSky * 2.0 + vec3_splat(0.008);
+      vec3 nightColor = max(skyTint * 2.0 + vec3_splat(0.02), vec3(0.10, 0.12, 0.16));
       float nightLum = dot(nightColor, vec3(0.299, 0.587, 0.114));
-      nightColor = mix(nightColor, vec3_splat(nightLum), 0.22);
+      nightColor = mix(nightColor, vec3_splat(nightLum), 0.18);
 
       float nightFactor = 1.0 - smoothstep(-0.08, 0.12, v_dayFactor);
       float peachFactor = 1.0 - smoothstep(0.0, 0.22, abs(v_dayFactor));

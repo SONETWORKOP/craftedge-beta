@@ -37,7 +37,7 @@ void nlNrsCloudLight(nl_environment env, out vec3 L, out vec3 Lcol, out vec3 amb
   amb = a*((1.0 + rain)*(1.0 - 0.20*rain));
 }
 
-vec3 nlNrsCloudLayers(vec3 sky, vec3 d, nl_environment env, highp float time, float q) {
+vec3 nlNrsCloudLayers(vec3 sky, vec3 d, nl_environment env, nl_skycolor skycol, highp float time, float q) {
   float rain = env.rainFactor;
   float dy = d.y;
   float cover = NL_NARESH_CLOUD_COVER - 0.28*rain;
@@ -71,6 +71,7 @@ vec3 nlNrsCloudLayers(vec3 sky, vec3 d, nl_environment env, highp float time, fl
     cloud = ambc + lit*0.9;
 
     cloud = mix(cloud, vec3_splat(nlNrsLuma(cloud))*vec3(0.95, 0.98, 1.05), rain*0.6);
+    cloud = nlSkyCloudTint(cloud, nlSkyTransition(skycol, d), env.dayFactor, rain);
 
     vec3 horc = nlNrsSkyBase(normalize(vec3(d.x, 0.02, d.z)), env.sunDir, rain);
     float ap = pow(saturate(1.0 - dy*1.6), 3.0)*0.6;
@@ -87,6 +88,7 @@ vec3 nlNrsCloudLayers(vec3 sky, vec3 d, nl_environment env, highp float time, fl
       float n2 = nlNrsFbm(c2, 4.0);
       float ci = smoothstep(0.50, 0.78, n2)*0.38*smoothstep(0.02, 0.25, dy);
       vec3 cic = amb*0.9 + Lcol*(0.5*(0.6 + 0.8*cosl));
+      cic = nlSkyCloudTint(cic, nlSkyTransition(skycol, d), env.dayFactor, rain);
       outc = mix(outc, cic, ci*(1.0 - alpha*0.7));
     }
   #endif

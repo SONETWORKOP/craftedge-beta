@@ -218,11 +218,12 @@ void main() {
 
     #if defined(NL_NARESH_CLOUDS)
       if (!env.underwater && viewDir.y > 0.001) {
-        skyColor = nlNrsCloudLayers(skyColor, viewDir, env, v_underwaterRainTimeDay.z, 1.0);
+        skyColor = nlNrsCloudLayers(skyColor, viewDir, env, skycol, v_underwaterRainTimeDay.z, 1.0);
       }
     #elif defined(ULTRA_CLOUDS)
       if (!env.underwater && viewDir.y > 0.001) {
         vec4 yssClouds = yssRenderClouds(viewDir, v_underwaterRainTimeDay.z, env.dayFactor, env.rainFactor);
+        yssClouds.rgb = nlSkyCloudTintAt(skycol, yssClouds.rgb, viewDir, env.dayFactor, env.rainFactor);
         skyColor.rgb = mix(skyColor.rgb, yssClouds.rgb, clamp(yssClouds.a, 0.0, 1.0));
       }
     #else
@@ -260,7 +261,7 @@ void main() {
         marchT += dt;
       }
       // Minecraft sky-rang me dhalo: din/sunset/raat/barish
-      acc = nlSkyCloudTint(acc, skycol.horizon, env.dayFactor, env.rainFactor);
+      acc = nlSkyCloudTintAt(skycol, acc, viewDir, env.dayFactor, env.rainFactor);
       vec3 vol = acc + skyColor.rgb * T;
       float fade = smoothstep(EDITOR_H0, EDITOR_H1, rd.y);
       skyColor.rgb = mix(skyColor.rgb, vol, fade);
@@ -272,9 +273,10 @@ void main() {
     #ifdef BICUBIC_CLOUDS
       if (!env.underwater && env.rainFactor < 0.99) {
         // day = plain white; night/dusk/rain = sky-tinted clouds
-        vec3 bsbeCol = nlBsbeCloudColor(skycol, env);
+        vec3 bsbeCol = nlBsbeCloudColor(skycol, env, viewDir);
+        vec3 bsbeZen = nlBsbeCloudColor(skycol, env, vec3(0.0, 1.0, 0.0));
         vec3 withClouds = bsbeClouds(skyColor, viewDir, v_underwaterRainTimeDay.z,
-                                     bsbeCol/NL_SKY_CLOUDS_BRIGHTNESS, bsbeCol, gl_FragCoord.xy);
+                                     bsbeCol/NL_SKY_CLOUDS_BRIGHTNESS, bsbeZen, gl_FragCoord.xy);
         skyColor = mix(withClouds, skyColor, env.rainFactor);
       }
     #else
@@ -284,7 +286,7 @@ void main() {
       if (!env.underwater && viewDir.y > 0.001) {
         vec3 rcSun = env.sunDir.y > 0.0 ? env.sunDir : env.moonDir;
         vec4 rc = nlRealClouds(viewDir, rcSun, v_underwaterRainTimeDay.z);
-        rc.rgb = nlSkyCloudTint(rc.rgb, skycol.horizon, env.dayFactor, env.rainFactor);
+        rc.rgb = nlSkyCloudTintAt(skycol, rc.rgb, viewDir, env.dayFactor, env.rainFactor);
         float rcOp = smoothstep(0.03, 0.3, viewDir.y);
         skyColor.rgb = mix(skyColor.rgb, rc.rgb, clamp(rc.a*rcOp, 0.0, 1.0));
       }
@@ -301,7 +303,7 @@ void main() {
 
         // cloud color POORA sky-rang me: din safed, sunset narangi,
         // raat gehra neela, barish grey
-        vec3 cloudCol = nlVibrantCloudColor(env.dayFactor, sunLightTint(env.dayFactor, env.rainFactor), skycol.horizon, env.rainFactor);
+        vec3 cloudCol = nlVibrantCloudColor(env.dayFactor, sunLightTint(env.dayFactor, env.rainFactor), nlSkyTransition(skycol, viewDir), env.rainFactor);
         skyColor.rgb = mix(skyColor.rgb, cloudCol, clamp(cloudA, 0.0, 1.0));
       }
       // Medium second layer (my-style top echo, ESTN DCLOUDS jaisa):
@@ -338,7 +340,7 @@ void main() {
         float cloudMask = nlBlockyCloudMask(cloudPlane, t*NL_BLOCKY_CLOUD_SPEED);
         float cloudShade = smoothstep(0.0, 0.85, cloudMask);
         vec3 cloudCol = mix(NL_BLOCKY_CLOUD_SHADOW_COL, NL_BLOCKY_CLOUD_DAY_COL, cloudShade);
-        cloudCol = nlSkyCloudTint(cloudCol, skycol.horizon, env.dayFactor, env.rainFactor);
+        cloudCol = nlSkyCloudTintAt(skycol, cloudCol, viewDir, env.dayFactor, env.rainFactor);
         float horizonFade = smoothstep(0.02, 0.22, viewDir.y);
         float cloudOpacity = clamp(cloudMask*NL_BLOCKY_CLOUD_OPACITY*horizonFade, 0.0, 0.95);
         skyColor.rgb = mix(skyColor.rgb, cloudCol, cloudOpacity);
@@ -349,7 +351,7 @@ void main() {
         float cloudMask = nlOptCloudMask(viewDir, t);
         float cloudShade = smoothstep(0.0, 0.85, cloudMask);
         vec3 cloudCol = mix(NL_MEDIUM_CLOUD_SHADOW_COL, NL_MEDIUM_CLOUD_DAY_COL, cloudShade);
-        cloudCol = nlSkyCloudTint(cloudCol, skycol.horizon, env.dayFactor, env.rainFactor);
+        cloudCol = nlSkyCloudTintAt(skycol, cloudCol, viewDir, env.dayFactor, env.rainFactor);
         float horizonFade = smoothstep(0.02, 0.22, viewDir.y);
         float cloudOpacity = clamp(cloudMask*NL_MEDIUM_CLOUD_OPACITY*horizonFade, 0.0, 0.9);
         skyColor.rgb = mix(skyColor.rgb, cloudCol, cloudOpacity);
@@ -362,7 +364,7 @@ void main() {
         float jitter = fract(sin(dot(viewDir.xy, vec2(12.9898, 78.233))) * 43758.5453);
         vec4 clouds = nlRoundedClouds(viewDir, v_underwaterRainTimeDay.z, jitter);
         // POORA sky-rang + dark: sunset narangi, raat gehra, barish grey
-        clouds.rgb = nlSkyCloudTint(clouds.rgb, skycol.horizon, env.dayFactor, env.rainFactor);
+        clouds.rgb = nlSkyCloudTintAt(skycol, clouds.rgb, viewDir, env.dayFactor, env.rainFactor);
         float opacity = smoothstep(0.1, 0.3, viewDir.y);
         float cloudMask = clouds.a * 0.5 * opacity;
         skyColor.rgb = mix(skyColor.rgb, clouds.rgb, cloudMask);

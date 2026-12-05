@@ -168,6 +168,17 @@ vec3 nlSkyEdgeColor(nl_skycolor skyCol, float h) {
   return mix(mix(skyCol.zenith, skyCol.horizon, farF), skyCol.horizonEdge, skyline);
 }
 
+vec3 nlSkyTransition(nl_skycolor skyCol, vec3 dir) {
+  float y = clamp(dir.y, 0.0, 1.0);
+  float farF = 1.0 - y;
+  float skyline = clamp((0.325 - y)/0.325, 0.0, 1.0);
+  skyline *= skyline;
+  vec3 upperGrad = mix(skyCol.zenith, skyCol.upper, clamp(farF*2.0, 0.0, 1.0));
+  vec3 lowerGrad = mix(skyCol.upper, skyCol.horizon, clamp(farF*2.0 - 1.0, 0.0, 1.0));
+  vec3 baseGrad = mix(upperGrad, lowerGrad, step(0.5, farF));
+  return mix(baseGrad, skyCol.horizonEdge, skyline);
+}
+
 nl_skycolor nlSkyColors(nl_environment env) {
   if (env.end) {
     return nlEndSkyColors(env);
@@ -188,13 +199,7 @@ vec3 renderOverworldSky(nl_skycolor skyCol, nl_environment env, vec3 viewDir, bo
 
   // hspe gradient
   #ifdef NL_HSPE_SKY
-  float skyline = clamp((0.325 - viewDir.y)/0.325, 0.0, 1.0);
-  skyline *= skyline;
-  float farF = clamp(1.0 - viewDir.y, 0.0, 1.0);
-  vec3 upperGrad = mix(skyCol.zenith, skyCol.upper, clamp(farF*2.0, 0.0, 1.0));
-  vec3 lowerGrad = mix(skyCol.upper, skyCol.horizon, clamp(farF*2.0 - 1.0, 0.0, 1.0));
-  vec3 baseGrad = mix(upperGrad, lowerGrad, step(0.5, farF));
-  vec3 sky = mix(baseGrad, skyCol.horizonEdge, skyline);
+  vec3 sky = nlSkyTransition(skyCol, viewDir);
   sky *= 1.0 + NL_HSPE_SUN_GLOW*(2.0*mg8 + 7.0*mg8*mg8)*mask;
 
   if (!isSkyPlane) {

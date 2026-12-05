@@ -4,7 +4,6 @@
 #include "detection.h"
 #include "noise.h"
 #include "sky.h"
-#include "naresh_clouds.h"
 
 // suraj-based night factor (-1 raat .. 1 din). brightness se nahi,
 // seedha dayFactor se - raat ke boost se dhokha nahi khata (horror pattern).
@@ -21,18 +20,25 @@ float nlDuskF(float dayFactor) {
 vec3 nlSkyCloudTint(vec3 cloudCol, vec3 skyDye, float dayFactor, float rainFactor) {
   #ifdef NL_CLOUD_SKY_TINT
     float nightF = 1.0 - smoothstep(-0.08, 0.12, dayFactor);
-    vec3 dye = skyDye*1.15 + vec3_splat(0.22);
-    vec3 col = cloudCol*dye;
-    col = mix(col, NL_NIGHT_CLOUD_COL*0.7, nightF*NL_NIGHT_CLOUD_BLEND);
-    col *= 1.0 - 0.72*nightF;
+    vec3 dye = max(skyDye*1.15 + vec3_splat(0.22), vec3(0.10,0.12,0.16));
+    vec3 col = cloudCol*dye + skyDye*0.06;
+    vec3 nightAmb = NL_NIGHT_CLOUD_COL*0.7;
+    col = mix(col, nightAmb*max(cloudCol, vec3_splat(0.35)), nightF*NL_NIGHT_CLOUD_BLEND);
+    col *= 1.0 - 0.45*nightF;
     float lum = dot(col, vec3(0.299, 0.587, 0.114));
     col = mix(col, vec3_splat(lum)*vec3(0.72, 0.76, 0.82), rainFactor*0.35);
     col *= 1.0 - 0.18*rainFactor;
-    return col;
+    return max(col, vec3(0.025,0.03,0.04));
   #else
     return mix(cloudCol, NL_NIGHT_CLOUD_COL, nlNightF(dayFactor));
   #endif
 }
+
+vec3 nlSkyCloudTintAt(nl_skycolor skycol, vec3 cloudCol, vec3 dir, float dayFactor, float rainFactor) {
+  return nlSkyCloudTint(cloudCol, nlSkyTransition(skycol, dir), dayFactor, rainFactor);
+}
+
+#include "naresh_clouds.h"
 
 #if defined(MEDIUM) && !defined(NL_PIXEL_CLOUDS)
 float nlOptCloudHash(vec2 p) {
@@ -102,8 +108,8 @@ float nlBlockyCloudMask(vec2 uv, float timeVal) {
 #endif
 
 // simple clouds 2D noise
-vec3 nlBsbeCloudColor(nl_skycolor skycol, nl_environment env) {
-  return nlSkyCloudTint(vec3_splat(1.0), skycol.horizon, env.dayFactor, env.rainFactor);
+vec3 nlBsbeCloudColor(nl_skycolor skycol, nl_environment env, vec3 dir) {
+  return nlSkyCloudTintAt(skycol, vec3_splat(1.0), dir, env.dayFactor, env.rainFactor);
 }
 
 float cloudNoise2D(vec2 p, highp float t, float rain) {
@@ -694,7 +700,7 @@ vec4 nlCloudAuroraReflection(nl_skycolor skycol, nl_environment env, vec3 viewDi
   if (cloudAmount > 0.0) {
     vec3 mainSunDir = env.sunDir.y > 0.0 ? env.sunDir : env.moonDir;
     vec4 clouds = renderCloudsSimple(skycol, cloudPos.xyy, t, env.rainFactor, viewDir, mainSunDir, vec3(1.0,0.95,0.85));
-    clouds.rgb = nlSkyCloudTint(clouds.rgb, skycol.horizon, env.dayFactor, env.rainFactor);
+    clouds.rgb = nlSkyCloudTintAt(skycol, clouds.rgb, viewDir, env.dayFactor, env.rainFactor);
     clouds.a *= fade*cloudAmount;
     refl = vec4(mix(refl.rgb, clouds.rgb, clouds.a), min(refl.a + clouds.a, 1.0));
   }
