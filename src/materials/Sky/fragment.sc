@@ -171,13 +171,19 @@ void main() {
       }
     #endif
 
+    #ifdef NL_DUSK_DARKEN
+      float duskDark = 1.0 - smoothstep(0.0, 0.4, abs(env.dayFactor));
+      duskDark *= 1.0 - 0.5*env.rainFactor;
+      skyColor *= mix(1.0, NL_DUSK_DARKNESS, duskDark);
+    #endif
+
     #ifdef NL_GALAXY_STARS
       skyColor += NL_GALAXY_STARS*nlRenderGalaxy(viewDir, env.fogCol, env, v_underwaterRainTimeDay.z);
     #endif
 
     #ifdef NL_NIGHT_BAND
     if (!env.underwater) {
-      float bandNight = 1.0 - smoothstep(-0.05, 0.18, env.dayFactor);
+      float bandNight = nlStarNightF(env.dayFactor);
       float bandVis = smoothstep(0.0, 0.18, viewDir.y);
       float bandFade = bandNight*bandVis*(1.0-env.rainFactor);
       if (bandFade > 0.001) {
@@ -189,7 +195,7 @@ void main() {
     // aurora borealis (night only, hidden by rain and underwater)
     if (!env.underwater) {
       float VdotU = clamp(viewDir.y, 0.0, 1.0);
-      float nightFactor = 1.0 - smoothstep(-0.02, 0.32, env.dayFactor);
+      float nightFactor = nlStarNightF(env.dayFactor);
       if (nightFactor > 0.001 && VdotU > 0.15) {
         float dither = fract(sin(dot(viewDir.xy, vec2(12.9898, 78.233))) * 43758.5453);
         vec3 aurora = nlAuroraBorealis(
@@ -208,7 +214,7 @@ void main() {
     if (!env.underwater) {
       vec3 yssFp = viewDir*3.0/max(viewDir.y, 0.001);
       float yssStp = nlYssLinestep(40.0, 20.0, length(yssFp.xz));
-      float yssNt = nlYssNight(env.dayFactor)*(1.0-env.rainFactor);
+      float yssNt = nlStarNightF(env.dayFactor)*(1.0-env.rainFactor);
       if (yssNt > 0.001 && viewDir.y > 0.0) {
         vec3 yssComet = nlYssToLinear(vec3(1.1,1.9,2.5));
         skyColor = mix(skyColor, yssComet, yssStarMove(yssFp.xz, v_underwaterRainTimeDay.z)*yssStp*yssNt);
@@ -319,11 +325,11 @@ void main() {
         topCol *= 0.12 + 0.88*dayLight2;
         // POORA sky-rang: horizon dye + sunset kiss + raat dark + barish
         topCol *= skycol.horizon*0.85 + vec3_splat(0.35);
-        #ifdef NL_ATMO_SUNSET
+        #if NL_ATMO > 0.0
           topCol = mix(topCol, topCol*(NL_ATMO_SUNSET*1.2 + vec3(0.35,0.12,0.10)), nlDuskF(env.dayFactor)*0.7);
         #endif
         topCol = mix(topCol, NL_NIGHT_CLOUD_COL*0.7, nlNightF(env.dayFactor));
-        topCol *= 1.0 - 0.45*(1.0 - smoothstep(-0.08, 0.12, env.dayFactor));
+        topCol *= 1.0 - 0.45*nlStarNightF(env.dayFactor);
         topCol *= 1.0 - 0.30*env.rainFactor;
         skyColor.rgb = mix(skyColor.rgb, topCol, clamp(cloudA2, 0.0, 1.0)*NL_SKY_CLOUD_OPACITY);
       }
@@ -380,14 +386,8 @@ void main() {
 
     // stars/shooting stars last so clouds don't hide them
     #ifdef NL_SHOOTING_STAR
-      float nlStarNight = 1.0 - smoothstep(-0.08, 0.12, env.dayFactor);
+      float nlStarNight = nlStarNightF(env.dayFactor);
       skyColor += NL_SHOOTING_STAR*nlRenderShootingStar(viewDir, env.fogCol, v_underwaterRainTimeDay.z)*nlStarNight;
-    #endif
-
-    #ifdef NL_DUSK_DARKEN
-      float duskDark = 1.0 - smoothstep(0.0, 0.4, abs(env.dayFactor));
-      duskDark *= 1.0 - 0.5*env.rainFactor;
-      skyColor *= mix(1.0, NL_DUSK_DARKNESS, duskDark);
     #endif
 
     skyColor = colorCorrection(skyColor);

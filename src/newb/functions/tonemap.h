@@ -50,6 +50,10 @@ vec3 colorCorrection(vec3 col) {
     col = mix(vec3_splat(luminance(col)), col, NL_SATURATION);
   #endif
 
+  #ifdef NL_CONTRAST
+    col = clamp((col - vec3_splat(0.5))*NL_CONTRAST + vec3_splat(0.5), 0.0, 1.0);
+  #endif
+
   #ifdef NL_TINT
     col *= mix(NL_TINT_LOW, NL_TINT_HIGH, col);
   #endif
@@ -59,6 +63,10 @@ vec3 colorCorrection(vec3 col) {
 
 // inv used in fogcolor for nether
 vec3 colorCorrectionInv(vec3 col) {
+  #ifdef NL_CONTRAST
+    col = (col - vec3_splat(0.5))/NL_CONTRAST + vec3_splat(0.5);
+  #endif
+
   #ifdef NL_TINT
     col /= mix(NL_TINT_LOW, NL_TINT_HIGH, col); // not accurate inverse
   #endif

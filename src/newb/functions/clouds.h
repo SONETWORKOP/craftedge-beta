@@ -8,27 +8,27 @@
 // suraj-based night factor (-1 raat .. 1 din). brightness se nahi,
 // seedha dayFactor se - raat ke boost se dhokha nahi khata (horror pattern).
 // BLEND: full replace nahi, original shading ke saath cyan mix (config: BLEND).
-float nlNightF(float dayFactor) { return (1.0 - smoothstep(-0.08, 0.12, dayFactor)) * NL_NIGHT_CLOUD_BLEND; }
+float nlNightF(float dayFactor) { return (1.0 - smoothstep(-0.18, 0.02, dayFactor)) * NL_NIGHT_CLOUD_BLEND; }
 
 // sunset factor: din me 0, pakki raat me 0, dhalta/nikalta suraj (dayFactor~0) par 1
 float nlDuskF(float dayFactor) {
-  float nightF = 1.0 - smoothstep(-0.08, 0.12, dayFactor);
+  float nightF = 1.0 - smoothstep(-0.18, 0.02, dayFactor);
   float d = clamp(1.0 - abs(dayFactor)*2.4, 0.0, 1.0);
   return d*d*(1.0 - nightF);
 }
 
 vec3 nlSkyCloudTint(vec3 cloudCol, vec3 skyDye, float dayFactor, float rainFactor) {
   #ifdef NL_CLOUD_SKY_TINT
-    float nightF = 1.0 - smoothstep(-0.08, 0.12, dayFactor);
-    vec3 dye = max(skyDye*1.15 + vec3_splat(0.22), vec3(0.10,0.12,0.16));
-    vec3 col = cloudCol*dye + skyDye*0.06;
-    vec3 nightAmb = NL_NIGHT_CLOUD_COL*0.7;
-    col = mix(col, nightAmb*max(cloudCol, vec3_splat(0.35)), nightF*NL_NIGHT_CLOUD_BLEND);
-    col *= 1.0 - 0.45*nightF;
+    float nightF = 1.0 - smoothstep(-0.18, 0.02, dayFactor);
+    vec3 dye = max(skyDye*1.35 + vec3_splat(0.28), vec3(0.12,0.14,0.18));
+    vec3 col = cloudCol*dye + skyDye*0.10;
+    vec3 nightAmb = NL_NIGHT_CLOUD_COL*0.9;
+    col = mix(col, nightAmb*max(cloudCol, vec3_splat(0.40)), nightF*NL_NIGHT_CLOUD_BLEND);
+    col *= 1.0 - 0.28*nightF;
     float lum = dot(col, vec3(0.299, 0.587, 0.114));
     col = mix(col, vec3_splat(lum)*vec3(0.72, 0.76, 0.82), rainFactor*0.35);
     col *= 1.0 - 0.18*rainFactor;
-    return max(col, vec3(0.025,0.03,0.04));
+    return max(col, vec3(0.045,0.055,0.075));
   #else
     return mix(cloudCol, NL_NIGHT_CLOUD_COL, nlNightF(dayFactor));
   #endif

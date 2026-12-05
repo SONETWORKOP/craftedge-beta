@@ -351,11 +351,15 @@ float nlStarLayer(vec2 p, float scale, float threshold, float speed, float seed,
   return 0.0;
 }
 
+float nlStarNightF(float dayFactor) {
+  return 1.0 - smoothstep(-0.18, 0.02, dayFactor);
+}
+
 vec3 nlRenderExtraStars(vec3 vdir, nl_environment env, float t) {
   if (env.underwater || vdir.y <= 0.0) {
     return vec3_splat(0.0);
   }
-  float night = 1.0 - smoothstep(-0.05, 0.18, env.dayFactor);
+  float night = nlStarNightF(env.dayFactor);
   if (night <= 0.001 || env.rainFactor >= 0.99) {
     return vec3_splat(0.0);
   }

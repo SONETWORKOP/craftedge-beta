@@ -83,14 +83,14 @@ void main() {
 
       // Cloud colours follow the sky transition at the cloud's direction.
       vec3 skyTint = max(v_color1.rgb, vec3(0.06, 0.08, 0.12));
-      vec3 dayColor = vec3(2.0, 2.0, 2.0);
-      vec3 peachColor = skyTint * 2.1 + vec3(0.05, 0.02, 0.03);
+      vec3 dayColor = skyTint * 1.9 + vec3_splat(0.55);
+      vec3 peachColor = skyTint * 2.2 + vec3(0.05, 0.02, 0.03);
 
-      vec3 nightColor = max(skyTint * 2.0 + vec3_splat(0.02), vec3(0.10, 0.12, 0.16));
+      vec3 nightColor = max(skyTint * 2.2 + vec3_splat(0.02), vec3(0.12, 0.14, 0.18));
       float nightLum = dot(nightColor, vec3(0.299, 0.587, 0.114));
-      nightColor = mix(nightColor, vec3_splat(nightLum), 0.18);
+      nightColor = mix(nightColor, vec3_splat(nightLum), 0.12);
 
-      float nightFactor = 1.0 - smoothstep(-0.08, 0.12, v_dayFactor);
+      float nightFactor = 1.0 - smoothstep(-0.18, 0.02, v_dayFactor);
       float peachFactor = 1.0 - smoothstep(0.0, 0.22, abs(v_dayFactor));
       peachFactor *= peachFactor * peachFactor;
 

@@ -31,7 +31,8 @@
 #define NL_TONEMAP_TYPE 5              // 1:Exponential, 2:Reinhard, 3:Extended Reinhard, 4:ACES, 5:HSPE ACES, 6:HSPE Filmic
 #define NL_GAMMA 2.0                   // 0.3 low ~ 2.0 high (HSPE uses 2.0)
 //#define NL_EXPOSURE 1.3              // [toggle] 0.5 dark ~ 3.0 bright
-#define NL_SATURATION 1.20             // [toggle] 0.0 grayscale ~ 4.0 super saturated (HSPE block saturation)
+#define NL_SATURATION 1.28             // [toggle] 0.0 grayscale ~ 4.0 super saturated (HSPE block saturation)
+#define NL_CONTRAST 1.06
 //#define NL_TINT                      // [toggle] enable light/dark tone tinting
 #define NL_TINT_LOW  vec3(0.3,0.5,1.4) // color tint for dark tone
 #define NL_TINT_HIGH vec3(1.4,0.7,0.3) // color tint for light tone
@@ -172,7 +173,7 @@
 
 /* HSPE sky (ported from HSPE shader) */
 #define NL_HSPE_SKY                 // [toggle] use HSPE sky colors + gradient
-#define NL_HSPE_SUN_GLOW 0.5        // 0.0 no glow ~ 1.5 strong sun/moon glow
+#define NL_HSPE_SUN_GLOW 1.0        // 0.0 no glow ~ 1.5 strong sun/moon glow
 
 // day
 #define NL_HSPE_DAY_EDGE      vec3(0.8,0.9,1.0)
@@ -431,10 +432,10 @@
 #define NL_SKY_SUNSET_HORIZON vec3(1.0,0.55,0.2)
 #define NL_SKY_SUNSET_EDGE    vec3(1.0,0.5,0.2)
 #define NL_SKY_SUNRISE_MIX 0.85
-#define NL_SKY_SUNRISE_ZENITH  vec3(0.28,0.48,0.78)
-#define NL_SKY_SUNRISE_UPPER   vec3(0.55,0.38,0.75)
-#define NL_SKY_SUNRISE_HORIZON vec3(0.85,0.35,0.65)
-#define NL_SKY_SUNRISE_EDGE    vec3(1.20,0.48,0.30)
+#define NL_SKY_SUNRISE_ZENITH  vec3(0.48,0.16,0.72)
+#define NL_SKY_SUNRISE_UPPER   vec3(0.78,0.24,0.68)
+#define NL_SKY_SUNRISE_HORIZON vec3(1.00,0.32,0.48)
+#define NL_SKY_SUNRISE_EDGE    vec3(1.25,0.48,0.32)
 
 /* Sunrise/sunset darkness */
 #define NL_DUSK_DARKEN                 // [toggle] darken sky at sunrise/sunset
