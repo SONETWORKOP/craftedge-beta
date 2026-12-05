@@ -594,16 +594,6 @@
   #define NL_CLOUD_TYPE 2
 #endif
 
-/* Download/clouds sky-dome clouds (new cloud subpack) */
-#ifdef NEW_CLOUD
-  #undef NL_CLOUD_TYPE
-  #define NL_CLOUD_TYPE 2
-  #define NL_CLOUD_TYPE2_HEIGHT_OFFSET 13.5
-  #define NL_CLOUD_TYPE2_LAYERS 10
-  #define NL_CLOUD_TYPE2_LOOP_SPACING 1.01
-  #define NL_CLOUD_TYPE2_SHADE_INTENSITY 0.25
-#endif
-
 /* Naresh Ultra clouds - heavy soft cloud layer + cirrus */
 #ifdef NARESH_CLOUDS
   #define NL_NARESH_CLOUDS
