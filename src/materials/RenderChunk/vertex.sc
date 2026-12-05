@@ -156,7 +156,7 @@ void main() {
     // Sunrise: HSPE golden haze (YSS stays sunset-only).
     float sunriseSide = 1.0 - smoothstep(-0.15, 0.15, sunSide);
     float sunriseGlow = sunriseSide*horizonFade*(1.0-env.rainFactor);
-    fogColor.rgb = mix(fogColor.rgb, NL_ATMO_SUNSET, NL_SUNRISE_FOG_MIX*sunriseGlow);
+    fogColor.rgb = mix(fogColor.rgb, NL_SUNRISE_FOG_COL, NL_SUNRISE_FOG_MIX*sunriseGlow);
 
     // Sunset: YSS colour returns only on the setting-sun side.
     float sunsetSide = smoothstep(-0.15, 0.15, sunSide);

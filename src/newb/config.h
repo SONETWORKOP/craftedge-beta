@@ -101,6 +101,7 @@
 #define NL_NARESH_FOG_SKY_CURVE_BASE 0.04 // Naresh fog colour floor
 #define NL_NARESH_FOG_SKY_CURVE_SCALE 0.96 // Naresh fog colour sky-curve strength
 #define NL_SUNRISE_FOG_MIX 0.25           // sunrise haze blend strength
+#define NL_SUNRISE_FOG_COL vec3(0.72,0.48,0.82) // sunrise haze colour
 #define NL_SUNSET_GLOW_SENSITIVITY 3.0    // sunset red-blue cue strength
 #define NL_RAIN_FOG_DIST_FADE 2.0         // rain ripple fog distance multiplier
 #define NL_RAIN_FOG_DIST_POWER 2.0        // rain ripple fog fade curve
