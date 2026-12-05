@@ -31,7 +31,7 @@
 #define NL_TONEMAP_TYPE 5              // 1:Exponential, 2:Reinhard, 3:Extended Reinhard, 4:ACES, 5:HSPE ACES, 6:HSPE Filmic
 #define NL_GAMMA 2.0                   // 0.3 low ~ 2.0 high (HSPE uses 2.0)
 //#define NL_EXPOSURE 1.3              // [toggle] 0.5 dark ~ 3.0 bright
-#define NL_SATURATION 1.125            // [toggle] 0.0 grayscale ~ 4.0 super saturated (HSPE block saturation)
+#define NL_SATURATION 1.5              // [toggle] 0.0 grayscale ~ 4.0 super saturated (HSPE block saturation)
 //#define NL_TINT                      // [toggle] enable light/dark tone tinting
 #define NL_TINT_LOW  vec3(0.3,0.5,1.4) // color tint for dark tone
 #define NL_TINT_HIGH vec3(1.4,0.7,0.3) // color tint for light tone
@@ -55,7 +55,7 @@
 #define NL_END_AMBIENT    vec3(1.98,1.25,2.3)
 
 /* Sun/moon light color */
-#define NL_DAWN_SUNLIGHT_COL   vec3(1.15,0.50,0.52) // sunrise/sunset sunlight tint
+#define NL_DAWN_SUNLIGHT_COL   vec3(1.25,0.55,0.58) // sunrise/sunset sunlight tint
 #define NL_NOON_SUNLIGHT_COL   vec3(1.0,0.75,0.57)
 #define NL_NIGHT_MOONLIGHT_COL vec3(0.004,0.01,0.07)
 
@@ -72,7 +72,7 @@
 // sun light color
 #define NL_HSPE_LIGHT_DAY    vec3(1.4,1.2,1.1)
 #define NL_HSPE_LIGHT_NIGHT  vec3(0.09,0.16,0.30)
-#define NL_HSPE_LIGHT_DUSK   vec3(1.15,0.50,0.52)
+#define NL_HSPE_LIGHT_DUSK   vec3(1.25,0.55,0.58)
 #define NL_HSPE_LIGHT_DRAIN  vec3(0.8,0.8,0.8)
 #define NL_HSPE_LIGHT_NRAIN  vec3(0.4,0.4,0.4)
 
@@ -99,7 +99,7 @@
 /* Fog colour/fade constants (previously hardcoded) */
 #define NL_NARESH_FOG_SKY_CURVE_BASE 0.04 // Naresh fog colour floor
 #define NL_NARESH_FOG_SKY_CURVE_SCALE 0.96 // Naresh fog colour sky-curve strength
-#define NL_SUNRISE_FOG_MIX 0.45           // sunrise haze blend strength
+#define NL_SUNRISE_FOG_MIX 0.60           // sunrise haze blend strength
 #define NL_SUNRISE_FOG_COL vec3(0.82,0.30,0.44) // sunrise haze colour
 #define NL_SUNSET_GLOW_SENSITIVITY 3.0    // sunset red-blue cue strength
 #define NL_RAIN_FOG_DIST_FADE 2.0         // rain ripple fog distance multiplier
@@ -173,7 +173,7 @@
 
 /* HSPE sky (ported from HSPE shader) */
 #define NL_HSPE_SKY                 // [toggle] use HSPE sky colors + gradient
-#define NL_HSPE_SUN_GLOW 1.0        // 0.0 no glow ~ 1.5 strong sun/moon glow
+#define NL_HSPE_SUN_GLOW 1.3        // 0.0 no glow ~ 1.5 strong sun/moon glow
 
 // day
 #define NL_HSPE_DAY_EDGE      vec3(0.8,0.9,1.0)
@@ -435,11 +435,11 @@
 #define NL_SKY_SUNRISE_ZENITH  vec3(0.12,0.25,0.58)
 #define NL_SKY_SUNRISE_UPPER   vec3(0.42,0.34,0.70)
 #define NL_SKY_SUNRISE_HORIZON vec3(0.82,0.30,0.44)
-#define NL_SKY_SUNRISE_EDGE    vec3(0.95,0.40,0.52)
+#define NL_SKY_SUNRISE_EDGE    vec3(1.00,0.44,0.56)
 
 /* Sunrise/sunset darkness */
 #define NL_DUSK_DARKEN                 // [toggle] darken sky at sunrise/sunset
-#define NL_DUSK_DARKNESS 0.60          // 0.0 black ~ 1.0 unchanged
+#define NL_DUSK_DARKNESS 0.50          // 0.0 black ~ 1.0 unchanged
 
 /* Naresh sunrise/sunset test - sirf dawn/dusk sky + horizon fog badalta hai */
 #define NL_NARESH_SKY                 // [toggle] Naresh-style sunset/sunrise sky and fog
