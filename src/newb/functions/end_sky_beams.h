@@ -37,7 +37,7 @@ vec3 renderEndSkyBeams(vec3 horizonCol, vec3 zenithCol, vec3 viewDir, float t) {
 
   float horizonMask = exp(-pow(abs(coordinates.y)*2.0, 2.2));
   vec3 horizonLight = vec3(0.6, 0.325, 0.5)*(1.8*horizonMask);
-  vec3 lightRays = vec3(0.0);
+  vec3 lightRays = vec3(0.0, 0.0, 0.0);
 
   lightRays += nlEndBeam(-24.0, 0.4, coordinates, t, vec3(1.1, 0.4, 0.4), 0.55);
   lightRays += nlEndBeam(-46.0, 0.2, coordinates, t, vec3(1.0, 0.4, 0.5), 0.6);

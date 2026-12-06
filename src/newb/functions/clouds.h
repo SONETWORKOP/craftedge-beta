@@ -563,9 +563,9 @@ float nlRealFbm(vec2 pos, float pDens, float fTime) {
 
 // 8-layer plane clouds, suraj-glow ke saath. rgb = cloud rang, a = coverage.
 vec4 nlRealClouds(vec3 vdir, vec3 sunDir, highp float t) {
-  vec3 horC = vec3(1.0);
+  vec3 horC = vec3(1.0, 1.0, 1.0);
   vec3 zenC = vec3(0.6, 0.7, 0.8);
-  vec3 skyC = mix(vec3(0.5), vec3(0.1, 0.3, 0.7), abs(vdir.y));
+  vec3 skyC = mix(vec3(0.5, 0.5, 0.5), vec3(0.1, 0.3, 0.7), abs(vdir.y));
   skyC += 0.2*pow(max(dot(sunDir, vdir), 0.0), 16.0);
 
   float acc = 0.0;
