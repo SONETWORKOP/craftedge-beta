@@ -1,0 +1,20 @@
+{
+  "name": "CirrusNoise",
+  "reg1": 15,
+  "reg2": 15,
+  "type": "texture2D",
+  "precision": "highp",
+  "access": "readonly",
+  "texture_format": "",
+  "default_texture": "",
+  "unordered_access": false,
+  "always_one": 1,
+  "texture_path": "textures/sampler/cirrus-noise-128",
+  "sampler_state": {
+    "filter": "Bilinear",
+    "wrapping": "Repeat"
+  },
+  "custom_type_info": {},
+  "register_slot": 15,
+  "binding_slot": 15
+}

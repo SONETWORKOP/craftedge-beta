@@ -77,3 +77,10 @@ materials = ["RenderChunk", "Sky"]
 description = '''
 Realistic Clouds (Default)
 '''
+
+[[subpack]]
+define = "PASTEL_CLOUDS"
+materials = ["Sky"]
+description = '''
+Pastel Clouds
+'''

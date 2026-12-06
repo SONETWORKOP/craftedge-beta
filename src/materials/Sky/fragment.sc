@@ -16,6 +16,9 @@
     SAMPLER2D_AUTOREG(s_BsbeNoise);
     #define NL_BSBE_SKY_DECLARED
   #endif
+  #ifdef PASTEL_CLOUDS
+    SAMPLER2D_AUTOREG(s_CirrusNoise);
+  #endif
   #define NL_ROUNDED_CLOUDS
   #define NL_AURORA_REFLECTION
   #include <newb/main.sh>
@@ -143,6 +146,55 @@
     return color;
   }
   #endif
+
+  #ifdef PASTEL_CLOUDS
+  float pastelHG(float cosTheta, float g) {
+    float g2 = g * g;
+    return (1.0 - g2) / (4.0 * PI * pow(max(1.0 + g2 - 2.0 * g * cosTheta, 0.0001), 1.5));
+  }
+
+  vec4 pastelCirrus(vec3 worldVector, vec3 lightVector, vec3 sunlightColor,
+                    vec2 timedata, float rain) {
+    if (worldVector.y <= 0.0) {
+      return vec4(0.0, 0.0, 0.0, 1.0);
+    }
+
+    float coverage = NL_PASTEL_CIRRUS_COVERAGE;
+    coverage = mix(coverage, 0.86, timedata.x);
+    coverage = mix(coverage, 0.80, timedata.y);
+    coverage = mix(coverage, 0.30, rain);
+
+    if (CameraPosition.y >= NL_PASTEL_CIRRUS_HEIGHT) {
+      return vec4(0.0, 0.0, 0.0, 1.0);
+    }
+
+    highp float cirrusDistance = (NL_PASTEL_CIRRUS_HEIGHT - CameraPosition.y) / max(worldVector.y, 0.001);
+    highp vec2 cirrusWorld = CameraPosition.xz + worldVector.xz * cirrusDistance;
+    highp vec2 p = cirrusWorld * vec2(2.0, 1.0) * NL_PASTEL_CIRRUS_SCALE;
+    p.x += fract(TimeOfDay.x * NL_PASTEL_CIRRUS_DRIFT);
+
+    float result = 0.0;
+    float density = coverage;
+    for (int i = 0; i < 4; i++) {
+      result += texture2DLod(s_CirrusNoise, fract(p), 0.0).r * density;
+      density *= 0.63661977;
+      p *= 4.0;
+      p.x += p.y * (0.5 + result * 0.4);
+    }
+
+    float vDotL = dot(worldVector, lightVector);
+    float phase = 8.0 * pastelHG(vDotL, 0.39);
+    float dens = 1.0 - exp2(-0.15200309 * max(1.0 - saturate(result), 0.0));
+    float powder = 1.0 - exp2(-4.5323601 * dens);
+    float trans = exp2(-14.4269504 * dens);
+    float fade = smoothstep(0.0, 0.05, worldVector.y);
+
+    vec3 cirrusColor = sunlightColor * powder * phase;
+    cirrusColor = cirrusColor / (vec3_splat(1.0) + max(cirrusColor, vec3_splat(0.0)));
+
+    return vec4(cirrusColor * fade, mix(1.0, trans, fade));
+  }
+  #endif
 #endif
 
 void main() {
@@ -172,7 +224,7 @@ void main() {
     #endif
 
     #ifdef NL_DUSK_DARKEN
-      float duskDark = 1.0 - smoothstep(0.0, 0.70, abs(env.dayFactor));
+      float duskDark = 1.0 - smoothstep(0.0, 0.55, abs(env.dayFactor));
       duskDark *= 1.0 - 0.5*env.rainFactor;
       skyColor *= mix(1.0, NL_DUSK_DARKNESS, duskDark);
     #endif
@@ -284,6 +336,17 @@ void main() {
         vec3 withClouds = bsbeClouds(skyColor, viewDir, v_underwaterRainTimeDay.z,
                                      bsbeCol/NL_SKY_CLOUDS_BRIGHTNESS, bsbeZen, gl_FragCoord.xy);
         skyColor = mix(withClouds, skyColor, env.rainFactor);
+      }
+    #elif defined(PASTEL_CLOUDS)
+      if (!env.underwater && viewDir.y > 0.0) {
+        float pastelDawn = 1.0 - smoothstep(0.0, 0.55, abs(env.dayFactor));
+        vec2 pastelTime = vec2(pastelDawn * (1.0 - env.sunsetSide),
+                               pastelDawn * env.sunsetSide);
+        vec3 pastelLight = env.sunDir.y > 0.0 ? env.sunDir : env.moonDir;
+        vec4 cirrus = pastelCirrus(viewDir, pastelLight,
+                                   sunLightTint(env.dayFactor, env.rainFactor),
+                                   pastelTime, env.rainFactor);
+        skyColor = skyColor * cirrus.a + cirrus.rgb;
       }
     #else
     // REALISTIC_CLOUDS subpack: y.png noise-texture wale 8-layer badal.

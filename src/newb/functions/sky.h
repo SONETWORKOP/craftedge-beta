@@ -131,7 +131,7 @@ nl_skycolor nlOverworldSkyColors(nl_environment env) {
       s.upper = mix(s.zenith, s.horizon, 0.5);
     }
 
-    float sunrise = (1.0 - smoothstep(0.0, 0.70, abs(env.dayFactor))) * (1.0 - env.sunsetSide);
+    float sunrise = (1.0 - smoothstep(0.0, 0.55, abs(env.dayFactor))) * (1.0 - env.sunsetSide);
     sunrise *= (1.0 - env.rainFactor) * NL_SKY_SUNRISE_MIX;
     if (sunrise > 0.0001) {
       s.zenith = mix(s.zenith, NL_SKY_SUNRISE_ZENITH, sunrise);

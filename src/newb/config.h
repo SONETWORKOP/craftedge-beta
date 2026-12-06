@@ -31,7 +31,7 @@
 #define NL_TONEMAP_TYPE 5              // 1:Exponential, 2:Reinhard, 3:Extended Reinhard, 4:ACES, 5:HSPE ACES, 6:HSPE Filmic
 #define NL_GAMMA 2.0                   // 0.3 low ~ 2.0 high (HSPE uses 2.0)
 //#define NL_EXPOSURE 1.3              // [toggle] 0.5 dark ~ 3.0 bright
-#define NL_SATURATION 1.5              // [toggle] 0.0 grayscale ~ 4.0 super saturated (HSPE block saturation)
+#define NL_SATURATION 1.125            // [toggle] 0.0 grayscale ~ 4.0 super saturated (HSPE block saturation)
 //#define NL_TINT                      // [toggle] enable light/dark tone tinting
 #define NL_TINT_LOW  vec3(0.3,0.5,1.4) // color tint for dark tone
 #define NL_TINT_HIGH vec3(1.4,0.7,0.3) // color tint for light tone
@@ -90,7 +90,7 @@
 #define NL_HSPE_TORCH_CAVE   vec3(3.0,1.35,0.0)
 
 /* Fog - realistic atmospheric depth (beta) */
-#define NL_FOG 0.4                // [toggle] 0.1 subtle ~ 1.0 blend with sky completely
+#define NL_FOG 0.45               // [toggle] 0.1 subtle ~ 1.0 blend with sky completely
 #define NL_FOG_BASE 0.0           // baseline haze at any distance (0.0 off ~ 0.3 strong)
 #define NL_FOG_MIX 0.5            // Newb<->HSPE blend (0.5 = equal, lower = Newb-heavy)
 #define NL_MIST_DENSITY 0.10      // 0.0 no mist ~ 1.0 misty
@@ -99,7 +99,7 @@
 /* Fog colour/fade constants (previously hardcoded) */
 #define NL_NARESH_FOG_SKY_CURVE_BASE 0.04 // Naresh fog colour floor
 #define NL_NARESH_FOG_SKY_CURVE_SCALE 0.96 // Naresh fog colour sky-curve strength
-#define NL_SUNRISE_FOG_MIX 0.75           // sunrise haze blend strength
+#define NL_SUNRISE_FOG_MIX 0.85           // sunrise haze blend strength
 #define NL_SUNRISE_FOG_COL vec3(0.95,0.36,0.50) // sunrise haze colour
 #define NL_SUNSET_GLOW_SENSITIVITY 3.0    // sunset red-blue cue strength
 #define NL_RAIN_FOG_DIST_FADE 2.0         // rain ripple fog distance multiplier
@@ -384,7 +384,7 @@
 
 /* Ground reflection - reflective wet ground (beta) */
 //#define NL_NO_GROUND_REFL            // [toggle] disable ground/rain reflections only
-#define NL_GROUND_REFL 1.0              // reflection strength (beta: 0.3)
+#define NL_GROUND_REFL 1.2              // reflection strength (beta: 0.3)
 #define NL_GROUND_RAIN_WETNESS 1.2     // puddle reflections while raining
 #define NL_GROUND_RAIN_PUDDLES 0.9     // more scattered, natural puddle shapes
 
@@ -546,6 +546,13 @@
   #define NL_SKY_CLOUDS_AMBIENT_MIX 0.2
   #define NL_SKY_CLOUDS_BRIGHTNESS 1.5
   #define NL_SKY_CLOUDS_HORIZON_FADE 0.5
+#endif
+
+#ifdef PASTEL_CLOUDS
+  #define NL_PASTEL_CIRRUS_HEIGHT 1500.0
+  #define NL_PASTEL_CIRRUS_SCALE 0.00004
+  #define NL_PASTEL_CIRRUS_DRIFT 1.875
+  #define NL_PASTEL_CIRRUS_COVERAGE 0.90
 #endif
 
 #ifdef MEDIUM
