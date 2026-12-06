@@ -57,6 +57,13 @@ turned off for better performance.
 '''
 
 [[subpack]]
+define = "PASTEL_CLOUDS"
+materials = ["Sky"]
+description = '''
+Pastel Clouds
+'''
+
+[[subpack]]
 define = "DEFAULT"
 materials = []
 description = '''
@@ -76,11 +83,4 @@ define = "BICUBIC_CLOUDS"
 materials = ["RenderChunk", "Sky"]
 description = '''
 Realistic Clouds (Default)
-'''
-
-[[subpack]]
-define = "PASTEL_CLOUDS"
-materials = ["Sky"]
-description = '''
-Pastel Clouds
 '''
