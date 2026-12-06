@@ -99,8 +99,8 @@
 /* Fog colour/fade constants (previously hardcoded) */
 #define NL_NARESH_FOG_SKY_CURVE_BASE 0.04 // Naresh fog colour floor
 #define NL_NARESH_FOG_SKY_CURVE_SCALE 0.96 // Naresh fog colour sky-curve strength
-#define NL_SUNRISE_FOG_MIX 0.60           // sunrise haze blend strength
-#define NL_SUNRISE_FOG_COL vec3(0.82,0.30,0.44) // sunrise haze colour
+#define NL_SUNRISE_FOG_MIX 0.75           // sunrise haze blend strength
+#define NL_SUNRISE_FOG_COL vec3(0.95,0.36,0.50) // sunrise haze colour
 #define NL_SUNSET_GLOW_SENSITIVITY 3.0    // sunset red-blue cue strength
 #define NL_RAIN_FOG_DIST_FADE 2.0         // rain ripple fog distance multiplier
 #define NL_RAIN_FOG_DIST_POWER 2.0        // rain ripple fog fade curve
@@ -173,7 +173,7 @@
 
 /* HSPE sky (ported from HSPE shader) */
 #define NL_HSPE_SKY                 // [toggle] use HSPE sky colors + gradient
-#define NL_HSPE_SUN_GLOW 1.3        // 0.0 no glow ~ 1.5 strong sun/moon glow
+#define NL_HSPE_SUN_GLOW 1.5        // 0.0 no glow ~ 1.5 strong sun/moon glow
 
 // day
 #define NL_HSPE_DAY_EDGE      vec3(0.8,0.9,1.0)
@@ -432,14 +432,14 @@
 #define NL_SKY_SUNSET_HORIZON vec3(1.0,0.55,0.2)
 #define NL_SKY_SUNSET_EDGE    vec3(1.0,0.5,0.2)
 #define NL_SKY_SUNRISE_MIX 1.0
-#define NL_SKY_SUNRISE_ZENITH  vec3(0.12,0.25,0.58)
-#define NL_SKY_SUNRISE_UPPER   vec3(0.42,0.34,0.70)
-#define NL_SKY_SUNRISE_HORIZON vec3(0.82,0.30,0.44)
-#define NL_SKY_SUNRISE_EDGE    vec3(1.00,0.44,0.56)
+#define NL_SKY_SUNRISE_ZENITH  vec3(0.16,0.30,0.66)
+#define NL_SKY_SUNRISE_UPPER   vec3(0.48,0.40,0.80)
+#define NL_SKY_SUNRISE_HORIZON vec3(0.95,0.34,0.50)
+#define NL_SKY_SUNRISE_EDGE    vec3(1.00,0.50,0.62)
 
 /* Sunrise/sunset darkness */
 #define NL_DUSK_DARKEN                 // [toggle] darken sky at sunrise/sunset
-#define NL_DUSK_DARKNESS 0.50          // 0.0 black ~ 1.0 unchanged
+#define NL_DUSK_DARKNESS 0.70          // 0.0 black ~ 1.0 unchanged
 
 /* Naresh sunrise/sunset test - sirf dawn/dusk sky + horizon fog badalta hai */
 #define NL_NARESH_SKY                 // [toggle] Naresh-style sunset/sunrise sky and fog

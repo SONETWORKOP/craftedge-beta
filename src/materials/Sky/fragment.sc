@@ -172,7 +172,7 @@ void main() {
     #endif
 
     #ifdef NL_DUSK_DARKEN
-      float duskDark = 1.0 - smoothstep(0.0, 0.55, abs(env.dayFactor));
+      float duskDark = 1.0 - smoothstep(0.0, 0.70, abs(env.dayFactor));
       duskDark *= 1.0 - 0.5*env.rainFactor;
       skyColor *= mix(1.0, NL_DUSK_DARKNESS, duskDark);
     #endif
