@@ -11,6 +11,21 @@
     },
     "the_end": {
       "fog_identifier": "newb:fog_the_end"
+    },
+    "desert": {
+      "fog_identifier": "newb:fog_desert"
+    },
+    "taiga": {
+      "fog_identifier": "newb:fog_taiga"
+    },
+    "cold_taiga": {
+      "fog_identifier": "newb:fog_taiga"
+    },
+    "mega_taiga": {
+      "fog_identifier": "newb:fog_taiga"
+    },
+    "mega_spruce_taiga": {
+      "fog_identifier": "newb:fog_taiga"
     }
   }
 }

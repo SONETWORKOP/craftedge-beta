@@ -160,6 +160,14 @@
 #define NL_NIGHT_BAND_GLOW_COL vec3(0.22,0.08,0.20) // display-space soft glow
 #define NL_RAIN_ZENITH_COL   vec3(0.47,0.51,0.56)
 #define NL_RAIN_HORIZON_COL  vec3(0.30,0.48,0.70)
+#define NL_DESERT_FOG_TAG vec3(1.0,0.878,0.4)
+#define NL_DESERT_HORIZON_COL vec3(1.0,0.64,0.12)
+#define NL_DESERT_HORIZON_EDGE_COL vec3(1.0,0.78,0.22)
+#define NL_DESERT_HORIZON_MIX 0.68
+#define NL_TAIGA_FOG_TAG vec3(0.886,0.949,1.0)
+#define NL_TAIGA_HORIZON_COL vec3(0.40,0.44,0.48)
+#define NL_TAIGA_HORIZON_EDGE_COL vec3(0.52,0.56,0.60)
+#define NL_TAIGA_HORIZON_MIX 0.62
 
 #define NL_END_ZENITH_COL    vec3(0.20,0.003,0.26)
 #define NL_END_HORIZON_COL   vec3(0.78,0.025,0.85)

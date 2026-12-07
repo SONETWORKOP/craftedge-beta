@@ -89,6 +89,29 @@ void nlHspeLightColors(nl_environment env, float skyExposure, out vec3 light, ou
   torch = nlHspeLin(torch);
 }
 
+float nlBiomeFogWeight(vec3 fogCol, vec3 tag, float radius) {
+  float peak = max(max(fogCol.r, fogCol.g), fogCol.b);
+  vec3 chroma = fogCol / max(peak, 1e-4);
+  return step(0.02, peak) * saturate(1.0 - distance(chroma, tag)/radius);
+}
+
+nl_skycolor nlApplyBiomeHorizon(nl_skycolor s, nl_environment env) {
+  if (env.nether || env.underwater) return s;
+  float peak = max(max(env.fogCol.r, env.fogCol.g), env.fogCol.b);
+  float desert = nlBiomeFogWeight(env.fogCol, NL_DESERT_FOG_TAG, 0.20);
+  desert *= smoothstep(0.15, 0.30, peak) * (1.0 - smoothstep(0.72, 0.88, peak));
+  float desertMask = desert * NL_DESERT_HORIZON_MIX;
+  float taiga = nlBiomeFogWeight(env.fogCol, NL_TAIGA_FOG_TAG, 0.20);
+  taiga *= smoothstep(0.18, 0.28, peak) * (1.0 - smoothstep(0.70, 0.86, peak));
+  float taigaMask = taiga * NL_TAIGA_HORIZON_MIX;
+  s.horizon = mix(s.horizon, NL_DESERT_HORIZON_COL, desertMask);
+  s.horizonEdge = mix(s.horizonEdge, NL_DESERT_HORIZON_EDGE_COL, desertMask);
+  s.horizon = mix(s.horizon, NL_TAIGA_HORIZON_COL, taigaMask);
+  s.horizonEdge = mix(s.horizonEdge, NL_TAIGA_HORIZON_EDGE_COL, taigaMask);
+  s.upper = mix(s.zenith, s.horizon, 0.5);
+  return s;
+}
+
 nl_skycolor nlOverworldSkyColors(nl_environment env) {
   nl_skycolor s;
   float zh, hh;
@@ -158,7 +181,7 @@ nl_skycolor nlOverworldSkyColors(nl_environment env) {
     s.upper = mix(s.zenith, s.horizon, 0.5);
   }
 
-  return s;
+  return nlApplyBiomeHorizon(s, env);
 }
 
 vec3 nlSkyEdgeColor(nl_skycolor skyCol, float h) {
