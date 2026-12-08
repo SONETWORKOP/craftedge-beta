@@ -12,19 +12,49 @@
     "the_end": {
       "fog_identifier": "newb:fog_the_end"
     },
-    "desert": {
+    "minecraft:desert": {
       "fog_identifier": "newb:fog_desert"
     },
-    "taiga": {
+    "minecraft:taiga": {
       "fog_identifier": "newb:fog_taiga"
     },
-    "cold_taiga": {
+    "minecraft:cold_taiga": {
       "fog_identifier": "newb:fog_taiga"
     },
-    "mega_taiga": {
+    "minecraft:mega_taiga": {
       "fog_identifier": "newb:fog_taiga"
     },
-    "mega_spruce_taiga": {
+    "minecraft:mega_spruce_taiga": {
+      "fog_identifier": "newb:fog_taiga"
+    },
+    "minecraft:desert_hills": {
+      "fog_identifier": "newb:fog_desert"
+    },
+    "minecraft:desert_mutated": {
+      "fog_identifier": "newb:fog_desert"
+    },
+    "minecraft:taiga_hills": {
+      "fog_identifier": "newb:fog_taiga"
+    },
+    "minecraft:taiga_mutated": {
+      "fog_identifier": "newb:fog_taiga"
+    },
+    "minecraft:cold_taiga_hills": {
+      "fog_identifier": "newb:fog_taiga"
+    },
+    "minecraft:cold_taiga_mutated": {
+      "fog_identifier": "newb:fog_taiga"
+    },
+    "minecraft:mega_taiga_hills": {
+      "fog_identifier": "newb:fog_taiga"
+    },
+    "minecraft:mega_taiga_mutated": {
+      "fog_identifier": "newb:fog_taiga"
+    },
+    "minecraft:mega_spruce_taiga_hills": {
+      "fog_identifier": "newb:fog_taiga"
+    },
+    "minecraft:mega_spruce_taiga_mutated": {
       "fog_identifier": "newb:fog_taiga"
     }
   }
