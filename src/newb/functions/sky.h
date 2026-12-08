@@ -101,15 +101,27 @@ nl_skycolor nlApplyBiomeHorizon(nl_skycolor s, nl_environment env) {
   float desert = max(nlBiomeFogWeight(env.fogCol, NL_DESERT_FOG_TAG, 0.20), nlBiomeFogWeight(env.fogCol, NL_DESERT_FOG_TAG_LINEAR, 0.20));
   float desertMask = desert * NL_DESERT_HORIZON_MIX;
   vec3 chroma = env.fogCol / max(peak, 1e-4);
-  float taiga = max(nlBiomeFogWeight(env.fogCol, NL_TAIGA_FOG_TAG, 0.20), nlBiomeFogWeight(env.fogCol, NL_TAIGA_FOG_TAG_LINEAR, 0.20));
+  float taiga = max(nlBiomeFogWeight(env.fogCol, NL_TAIGA_FOG_TAG, 0.15), nlBiomeFogWeight(env.fogCol, NL_TAIGA_FOG_TAG_LINEAR, 0.15));
   taiga *= smoothstep(0.04, 0.10, chroma.b - chroma.r);
   taiga *= smoothstep(0.01, 0.05, chroma.g - chroma.r);
   taiga *= 1.0 - smoothstep(0.80, 0.95, peak);
   float taigaMask = taiga * NL_TAIGA_HORIZON_MIX;
+  float coldTaiga = max(nlBiomeFogWeight(env.fogCol, NL_COLD_TAIGA_FOG_TAG, 0.15), nlBiomeFogWeight(env.fogCol, NL_COLD_TAIGA_FOG_TAG_LINEAR, 0.15));
+  coldTaiga *= smoothstep(0.04, 0.10, chroma.b - chroma.r);
+  coldTaiga *= smoothstep(0.01, 0.05, chroma.g - chroma.r);
+  coldTaiga *= 1.0 - smoothstep(0.80, 0.95, peak);
+  float coldTaigaMask = coldTaiga * NL_COLD_TAIGA_HORIZON_MIX;
+  float cherry = max(nlBiomeFogWeight(env.fogCol, NL_CHERRY_FOG_TAG, 0.18), nlBiomeFogWeight(env.fogCol, NL_CHERRY_FOG_TAG_LINEAR, 0.18));
+  cherry *= smoothstep(0.04, 0.12, chroma.r - chroma.b);
+  float cherryMask = cherry * NL_CHERRY_HORIZON_MIX;
   s.horizon = mix(s.horizon, NL_DESERT_HORIZON_COL, desertMask);
   s.horizonEdge = mix(s.horizonEdge, NL_DESERT_HORIZON_EDGE_COL, desertMask);
   s.horizon = mix(s.horizon, NL_TAIGA_HORIZON_COL, taigaMask);
   s.horizonEdge = mix(s.horizonEdge, NL_TAIGA_HORIZON_EDGE_COL, taigaMask);
+  s.horizon = mix(s.horizon, NL_COLD_TAIGA_HORIZON_COL, coldTaigaMask);
+  s.horizonEdge = mix(s.horizonEdge, NL_COLD_TAIGA_HORIZON_EDGE_COL, coldTaigaMask);
+  s.horizon = mix(s.horizon, NL_CHERRY_HORIZON_COL, cherryMask);
+  s.horizonEdge = mix(s.horizonEdge, NL_CHERRY_HORIZON_EDGE_COL, cherryMask);
   s.upper = mix(s.zenith, s.horizon, 0.5);
   return s;
 }

@@ -19,7 +19,7 @@
       "fog_identifier": "newb:fog_taiga"
     },
     "minecraft:cold_taiga": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_cold_taiga"
     },
     "minecraft:mega_taiga": {
       "fog_identifier": "newb:fog_taiga"
@@ -40,10 +40,10 @@
       "fog_identifier": "newb:fog_taiga"
     },
     "minecraft:cold_taiga_hills": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_cold_taiga"
     },
     "minecraft:cold_taiga_mutated": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_cold_taiga"
     },
     "minecraft:mega_taiga_hills": {
       "fog_identifier": "newb:fog_taiga"
@@ -64,7 +64,7 @@
       "fog_identifier": "newb:fog_taiga"
     },
     "cold_taiga": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_cold_taiga"
     },
     "mega_taiga": {
       "fog_identifier": "newb:fog_taiga"
@@ -85,10 +85,10 @@
       "fog_identifier": "newb:fog_taiga"
     },
     "cold_taiga_hills": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_cold_taiga"
     },
     "cold_taiga_mutated": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_cold_taiga"
     },
     "mega_taiga_hills": {
       "fog_identifier": "newb:fog_taiga"
@@ -103,22 +103,28 @@
       "fog_identifier": "newb:fog_taiga"
     },
     "minecraft:snowy_taiga": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_cold_taiga"
     },
     "snowy_taiga": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_cold_taiga"
     },
     "minecraft:snowy_taiga_hills": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_cold_taiga"
     },
     "snowy_taiga_hills": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_cold_taiga"
     },
     "minecraft:snowy_taiga_mutated": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_cold_taiga"
     },
     "snowy_taiga_mutated": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_cold_taiga"
+    },
+    "minecraft:cherry_grove": {
+      "fog_identifier": "newb:fog_cherry_grove"
+    },
+    "cherry_grove": {
+      "fog_identifier": "newb:fog_cherry_grove"
     }
   }
 }

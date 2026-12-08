@@ -6,7 +6,7 @@
     },
     "components": {
       "minecraft:fog_appearance": {
-        "fog_identifier": "newb:fog_taiga"
+        "fog_identifier": "newb:fog_cold_taiga"
       }
     }
   }

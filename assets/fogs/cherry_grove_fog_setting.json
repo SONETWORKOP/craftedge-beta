@@ -1,0 +1,22 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "newb:fog_cherry_grove"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 0.82,
+        "fog_end": 1.0,
+        "fog_color": "#E89BB8",
+        "render_distance_type": "render"
+      },
+      "weather": {
+        "fog_start": 0.38,
+        "fog_end": 0.82,
+        "fog_color": "#E89BB8",
+        "render_distance_type": "render"
+      }
+    }
+  }
+}
