@@ -100,8 +100,11 @@ nl_skycolor nlApplyBiomeHorizon(nl_skycolor s, nl_environment env) {
   float peak = max(max(env.fogCol.r, env.fogCol.g), env.fogCol.b);
   float desert = max(nlBiomeFogWeight(env.fogCol, NL_DESERT_FOG_TAG, 0.20), nlBiomeFogWeight(env.fogCol, NL_DESERT_FOG_TAG_LINEAR, 0.20));
   float desertMask = desert * NL_DESERT_HORIZON_MIX;
+  vec3 chroma = env.fogCol / max(peak, 1e-4);
   float taiga = max(nlBiomeFogWeight(env.fogCol, NL_TAIGA_FOG_TAG, 0.20), nlBiomeFogWeight(env.fogCol, NL_TAIGA_FOG_TAG_LINEAR, 0.20));
-  taiga *= smoothstep(0.18, 0.28, peak) * (1.0 - smoothstep(0.70, 0.86, peak));
+  taiga *= smoothstep(0.04, 0.10, chroma.b - chroma.r);
+  taiga *= smoothstep(0.01, 0.05, chroma.g - chroma.r);
+  taiga *= 1.0 - smoothstep(0.80, 0.95, peak);
   float taigaMask = taiga * NL_TAIGA_HORIZON_MIX;
   s.horizon = mix(s.horizon, NL_DESERT_HORIZON_COL, desertMask);
   s.horizonEdge = mix(s.horizonEdge, NL_DESERT_HORIZON_EDGE_COL, desertMask);

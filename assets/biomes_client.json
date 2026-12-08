@@ -101,6 +101,24 @@
     },
     "mega_spruce_taiga_mutated": {
       "fog_identifier": "newb:fog_taiga"
+    },
+    "minecraft:snowy_taiga": {
+      "fog_identifier": "newb:fog_taiga"
+    },
+    "snowy_taiga": {
+      "fog_identifier": "newb:fog_taiga"
+    },
+    "minecraft:snowy_taiga_hills": {
+      "fog_identifier": "newb:fog_taiga"
+    },
+    "snowy_taiga_hills": {
+      "fog_identifier": "newb:fog_taiga"
+    },
+    "minecraft:snowy_taiga_mutated": {
+      "fog_identifier": "newb:fog_taiga"
+    },
+    "snowy_taiga_mutated": {
+      "fog_identifier": "newb:fog_taiga"
     }
   }
 }
