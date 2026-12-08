@@ -1,0 +1,22 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "newb:fog_snowy"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 0.35,
+        "fog_end": 0.88,
+        "fog_color": "#D8E6F5",
+        "render_distance_type": "render"
+      },
+      "weather": {
+        "fog_start": 0.1,
+        "fog_end": 0.6,
+        "fog_color": "#D8E6F5",
+        "render_distance_type": "render"
+      }
+    }
+  }
+}

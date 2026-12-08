@@ -10,6 +10,12 @@
         "fog_end": 1.0,
         "fog_color": "#FFE066",
         "render_distance_type": "render"
+      },
+      "weather": {
+        "fog_start": 0.65,
+        "fog_end": 0.95,
+        "fog_color": "#FFE066",
+        "render_distance_type": "render"
       }
     }
   }

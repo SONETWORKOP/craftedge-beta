@@ -1,0 +1,22 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "newb:fog_beach"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 0.86,
+        "fog_end": 1.0,
+        "fog_color": "#F5E9CB",
+        "render_distance_type": "render"
+      },
+      "weather": {
+        "fog_start": 0.55,
+        "fog_end": 0.92,
+        "fog_color": "#F5E9CB",
+        "render_distance_type": "render"
+      }
+    }
+  }
+}

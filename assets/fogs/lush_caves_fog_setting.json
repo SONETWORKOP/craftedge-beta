@@ -1,0 +1,16 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "newb:fog_lush_caves"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 0.3,
+        "fog_end": 0.82,
+        "fog_color": "#3C9E6F",
+        "render_distance_type": "render"
+      }
+    }
+  }
+}

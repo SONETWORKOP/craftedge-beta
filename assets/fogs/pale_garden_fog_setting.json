@@ -1,0 +1,22 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "newb:fog_pale_garden"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 0.45,
+        "fog_end": 0.9,
+        "fog_color": "#A9B3A6",
+        "render_distance_type": "render"
+      },
+      "weather": {
+        "fog_start": 0.18,
+        "fog_end": 0.68,
+        "fog_color": "#A9B3A6",
+        "render_distance_type": "render"
+      }
+    }
+  }
+}

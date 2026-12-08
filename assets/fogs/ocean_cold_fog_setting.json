@@ -1,0 +1,22 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "newb:fog_ocean_cold"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 0.58,
+        "fog_end": 0.95,
+        "fog_color": "#8FCBDD",
+        "render_distance_type": "render"
+      },
+      "weather": {
+        "fog_start": 0.24,
+        "fog_end": 0.76,
+        "fog_color": "#8FCBDD",
+        "render_distance_type": "render"
+      }
+    }
+  }
+}

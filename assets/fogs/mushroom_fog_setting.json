@@ -1,0 +1,22 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "newb:fog_mushroom"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 0.76,
+        "fog_end": 0.98,
+        "fog_color": "#A78FC2",
+        "render_distance_type": "render"
+      },
+      "weather": {
+        "fog_start": 0.42,
+        "fog_end": 0.86,
+        "fog_color": "#A78FC2",
+        "render_distance_type": "render"
+      }
+    }
+  }
+}

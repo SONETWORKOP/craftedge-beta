@@ -1,0 +1,22 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "newb:fog_savanna"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 0.8,
+        "fog_end": 0.99,
+        "fog_color": "#D4B35A",
+        "render_distance_type": "render"
+      },
+      "weather": {
+        "fog_start": 0.45,
+        "fog_end": 0.88,
+        "fog_color": "#D4B35A",
+        "render_distance_type": "render"
+      }
+    }
+  }
+}

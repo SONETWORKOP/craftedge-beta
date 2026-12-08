@@ -1,0 +1,16 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "newb:fog_dripstone"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 0.44,
+        "fog_end": 0.9,
+        "fog_color": "#C0A07E",
+        "render_distance_type": "render"
+      }
+    }
+  }
+}

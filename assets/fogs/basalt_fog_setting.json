@@ -1,0 +1,16 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "newb:fog_basalt"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 0.2,
+        "fog_end": 0.78,
+        "fog_color": "#5A544F",
+        "render_distance_type": "render"
+      }
+    }
+  }
+}

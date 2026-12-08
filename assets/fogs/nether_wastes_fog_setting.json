@@ -1,0 +1,16 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "newb:fog_nether_wastes"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 0.2,
+        "fog_end": 0.78,
+        "fog_color": "#8A3A2E",
+        "render_distance_type": "render"
+      }
+    }
+  }
+}

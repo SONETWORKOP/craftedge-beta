@@ -95,6 +95,14 @@ float nlBiomeFogWeight(vec3 fogCol, vec3 tag, float radius) {
   return step(0.02, peak) * saturate(1.0 - distance(chroma, tag)/radius);
 }
 
+vec3 nlBiomeFogTint(vec3 fogCol, float edge) {
+  float peak = max(max(fogCol.r, fogCol.g), fogCol.b);
+  vec3 chroma = fogCol / max(peak, 1e-4);
+  vec3 tint = chroma*chroma*NL_BIOME_FOG_HORIZON_GAIN + vec3_splat(NL_BIOME_FOG_HORIZON_FLOOR);
+  tint = mix(tint, tint*NL_BIOME_FOG_EDGE_GAIN + vec3_splat(NL_BIOME_FOG_EDGE_FLOOR), edge);
+  return tint;
+}
+
 nl_skycolor nlApplyBiomeHorizon(nl_skycolor s, nl_environment env) {
   if (env.nether || env.underwater) return s;
   float peak = max(max(env.fogCol.r, env.fogCol.g), env.fogCol.b);
@@ -114,6 +122,10 @@ nl_skycolor nlApplyBiomeHorizon(nl_skycolor s, nl_environment env) {
   float cherry = max(nlBiomeFogWeight(env.fogCol, NL_CHERRY_FOG_TAG, 0.18), nlBiomeFogWeight(env.fogCol, NL_CHERRY_FOG_TAG_LINEAR, 0.18));
   cherry *= smoothstep(0.04, 0.12, chroma.r - chroma.b);
   float cherryMask = cherry * NL_CHERRY_HORIZON_MIX;
+  float customMask = max(max(desertMask, taigaMask), max(coldTaigaMask, cherryMask));
+  float genericMask = (1.0 - saturate(customMask)) * NL_BIOME_FOG_HORIZON_MIX;
+  s.horizon = mix(s.horizon, nlBiomeFogTint(env.fogCol, 0.0), genericMask);
+  s.horizonEdge = mix(s.horizonEdge, nlBiomeFogTint(env.fogCol, 1.0), genericMask);
   s.horizon = mix(s.horizon, NL_DESERT_HORIZON_COL, desertMask);
   s.horizonEdge = mix(s.horizonEdge, NL_DESERT_HORIZON_EDGE_COL, desertMask);
   s.horizon = mix(s.horizon, NL_TAIGA_HORIZON_COL, taigaMask);
