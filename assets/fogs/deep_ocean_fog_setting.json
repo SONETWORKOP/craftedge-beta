@@ -2,19 +2,19 @@
   "format_version": "1.16.100",
   "minecraft:fog_settings": {
     "description": {
-      "identifier": "newb:fog_snowy"
+      "identifier": "newb:fog_deep_ocean"
     },
     "distance": {
       "air": {
-        "fog_start": 0.35,
-        "fog_end": 0.88,
-        "fog_color": "#D8E6F5",
+        "fog_start": 0.6,
+        "fog_end": 0.92,
+        "fog_color": "#4A7FAA",
         "render_distance_type": "render"
       },
       "weather": {
-        "fog_start": 0.1,
-        "fog_end": 0.6,
-        "fog_color": "#D8E6F5",
+        "fog_start": 0.22,
+        "fog_end": 0.68,
+        "fog_color": "#4A7FAA",
         "render_distance_type": "render"
       }
     }

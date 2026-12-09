@@ -6,15 +6,15 @@
     },
     "distance": {
       "air": {
-        "fog_start": 0.78,
+        "fog_start": 0.92,
         "fog_end": 1.0,
-        "fog_color": "#72C4D8",
+        "fog_color": "#6FAECF",
         "render_distance_type": "render"
       },
       "weather": {
-        "fog_start": 0.42,
-        "fog_end": 0.84,
-        "fog_color": "#72C4D8",
+        "fog_start": 0.23,
+        "fog_end": 0.7,
+        "fog_color": "#6FAECF",
         "render_distance_type": "render"
       }
     }

@@ -6,7 +6,7 @@
     },
     "components": {
       "minecraft:fog_appearance": {
-        "fog_identifier": "newb:fog_ocean_warm"
+        "fog_identifier": "newb:fog_warm_ocean"
       }
     }
   }

@@ -2,13 +2,13 @@
   "format_version": "1.16.100",
   "minecraft:fog_settings": {
     "description": {
-      "identifier": "newb:fog_warped"
+      "identifier": "newb:fog_dripstone_caves"
     },
     "distance": {
       "air": {
-        "fog_start": 0.2,
-        "fog_end": 0.78,
-        "fog_color": "#2F7F78",
+        "fog_start": 0.3,
+        "fog_end": 0.8,
+        "fog_color": "#8F8D86",
         "render_distance_type": "render"
       }
     }

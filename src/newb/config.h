@@ -160,26 +160,26 @@
 #define NL_NIGHT_BAND_GLOW_COL vec3(0.22,0.08,0.20) // display-space soft glow
 #define NL_RAIN_ZENITH_COL   vec3(0.47,0.51,0.56)
 #define NL_RAIN_HORIZON_COL  vec3(0.30,0.48,0.70)
-#define NL_DESERT_FOG_TAG vec3(1.0,0.878,0.4)
-#define NL_DESERT_FOG_TAG_LINEAR vec3(1.0,0.745,0.133)
-#define NL_DESERT_HORIZON_COL vec3(1.0,0.64,0.12)
-#define NL_DESERT_HORIZON_EDGE_COL vec3(1.0,0.78,0.22)
-#define NL_DESERT_HORIZON_MIX 0.68
-#define NL_TAIGA_FOG_TAG vec3(0.886,0.949,1.0)
-#define NL_TAIGA_FOG_TAG_LINEAR vec3(0.766,0.892,1.0)
-#define NL_TAIGA_HORIZON_COL vec3(0.40,0.44,0.48)
-#define NL_TAIGA_HORIZON_EDGE_COL vec3(0.52,0.56,0.60)
-#define NL_TAIGA_HORIZON_MIX 0.72
-#define NL_COLD_TAIGA_FOG_TAG vec3(0.631,0.812,1.0)
-#define NL_COLD_TAIGA_FOG_TAG_LINEAR vec3(0.366,0.633,1.0)
-#define NL_COLD_TAIGA_HORIZON_COL vec3(0.28,0.43,0.62)
-#define NL_COLD_TAIGA_HORIZON_EDGE_COL vec3(0.45,0.58,0.72)
-#define NL_COLD_TAIGA_HORIZON_MIX 0.72
-#define NL_CHERRY_FOG_TAG vec3(1.0,0.668,0.793)
-#define NL_CHERRY_FOG_TAG_LINEAR vec3(1.0,0.406,0.594)
-#define NL_CHERRY_HORIZON_COL vec3(0.92,0.58,0.70)
-#define NL_CHERRY_HORIZON_EDGE_COL vec3(1.0,0.74,0.84)
-#define NL_CHERRY_HORIZON_MIX 0.65
+#define NL_DESERT_FOG_TAG vec3(1.0,0.905,0.709)
+#define NL_DESERT_FOG_TAG_LINEAR vec3(1.0,0.798,0.465)
+#define NL_DESERT_HORIZON_COL vec3(0.76,0.66,0.48)
+#define NL_DESERT_HORIZON_EDGE_COL vec3(0.88,0.80,0.64)
+#define NL_DESERT_HORIZON_MIX 0.62
+#define NL_TAIGA_FOG_TAG vec3(0.712,1.0,0.962)
+#define NL_TAIGA_FOG_TAG_LINEAR vec3(0.478,1.0,0.917)
+#define NL_TAIGA_HORIZON_COL vec3(0.28,0.46,0.44)
+#define NL_TAIGA_HORIZON_EDGE_COL vec3(0.42,0.62,0.58)
+#define NL_TAIGA_HORIZON_MIX 0.64
+#define NL_COLD_TAIGA_FOG_TAG vec3(0.706,0.891,1.0)
+#define NL_COLD_TAIGA_FOG_TAG_LINEAR vec3(0.458,0.770,1.0)
+#define NL_COLD_TAIGA_HORIZON_COL vec3(0.42,0.63,0.83)
+#define NL_COLD_TAIGA_HORIZON_EDGE_COL vec3(0.62,0.79,0.92)
+#define NL_COLD_TAIGA_HORIZON_MIX 0.64
+#define NL_CHERRY_FOG_TAG vec3(1.0,0.728,0.819)
+#define NL_CHERRY_FOG_TAG_LINEAR vec3(1.0,0.492,0.638)
+#define NL_CHERRY_HORIZON_COL vec3(0.86,0.56,0.68)
+#define NL_CHERRY_HORIZON_EDGE_COL vec3(0.97,0.75,0.84)
+#define NL_CHERRY_HORIZON_MIX 0.60
 #define NL_BIOME_FOG_HORIZON_MIX 0.58
 #define NL_BIOME_FOG_HORIZON_GAIN 0.86
 #define NL_BIOME_FOG_HORIZON_FLOOR 0.025
@@ -409,7 +409,7 @@
 
 /* Ground reflection - reflective wet ground (beta) */
 //#define NL_NO_GROUND_REFL            // [toggle] disable ground/rain reflections only
-#define NL_GROUND_REFL 1.2              // reflection strength (beta: 0.3)
+#define NL_GROUND_REFL 1.0              // reflection strength (beta: 0.3)
 #define NL_GROUND_RAIN_WETNESS 1.2     // puddle reflections while raining
 #define NL_GROUND_RAIN_PUDDLES 0.9     // more scattered, natural puddle shapes
 

@@ -2,19 +2,19 @@
   "format_version": "1.16.100",
   "minecraft:fog_settings": {
     "description": {
-      "identifier": "newb:fog_birch"
+      "identifier": "newb:fog_mushroom_fields"
     },
     "distance": {
       "air": {
-        "fog_start": 0.74,
-        "fog_end": 0.97,
-        "fog_color": "#C3DEAE",
+        "fog_start": 0.4,
+        "fog_end": 0.88,
+        "fog_color": "#B6A6D9",
         "render_distance_type": "render"
       },
       "weather": {
-        "fog_start": 0.38,
-        "fog_end": 0.84,
-        "fog_color": "#C3DEAE",
+        "fog_start": 0.12,
+        "fog_end": 0.6,
+        "fog_color": "#B6A6D9",
         "render_distance_type": "render"
       }
     }

@@ -6,7 +6,7 @@
     },
     "components": {
       "minecraft:fog_appearance": {
-        "fog_identifier": "newb:fog_dripstone"
+        "fog_identifier": "newb:fog_dripstone_caves"
       }
     }
   }

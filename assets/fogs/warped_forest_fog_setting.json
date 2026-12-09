@@ -2,13 +2,13 @@
   "format_version": "1.16.100",
   "minecraft:fog_settings": {
     "description": {
-      "identifier": "newb:fog_crimson"
+      "identifier": "newb:fog_warped_forest"
     },
     "distance": {
       "air": {
-        "fog_start": 0.2,
-        "fog_end": 0.78,
-        "fog_color": "#7E2F46",
+        "fog_start": 0.35,
+        "fog_end": 0.85,
+        "fog_color": "#2F7F7A",
         "render_distance_type": "render"
       }
     }

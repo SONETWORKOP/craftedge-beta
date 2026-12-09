@@ -6,7 +6,7 @@
     },
     "components": {
       "minecraft:fog_appearance": {
-        "fog_identifier": "newb:fog_snowy"
+        "fog_identifier": "newb:fog_frozen_peaks"
       }
     }
   }

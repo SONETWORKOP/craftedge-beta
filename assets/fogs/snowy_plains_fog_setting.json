@@ -2,19 +2,19 @@
   "format_version": "1.16.100",
   "minecraft:fog_settings": {
     "description": {
-      "identifier": "newb:fog_meadow_grove"
+      "identifier": "newb:fog_snowy_plains"
     },
     "distance": {
       "air": {
-        "fog_start": 0.72,
-        "fog_end": 0.97,
-        "fog_color": "#B5CBA0",
+        "fog_start": 0.42,
+        "fog_end": 0.88,
+        "fog_color": "#F2F6F6",
         "render_distance_type": "render"
       },
       "weather": {
-        "fog_start": 0.36,
-        "fog_end": 0.82,
-        "fog_color": "#B5CBA0",
+        "fog_start": 0.14,
+        "fog_end": 0.62,
+        "fog_color": "#F2F6F6",
         "render_distance_type": "render"
       }
     }

@@ -6,7 +6,7 @@
     },
     "components": {
       "minecraft:fog_appearance": {
-        "fog_identifier": "newb:fog_swamp"
+        "fog_identifier": "newb:fog_mangrove_swamp"
       }
     }
   }

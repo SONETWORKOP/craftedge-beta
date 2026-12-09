@@ -6,7 +6,7 @@
     },
     "components": {
       "minecraft:fog_appearance": {
-        "fog_identifier": "newb:fog_badlands"
+        "fog_identifier": "newb:fog_wooded_badlands"
       }
     }
   }

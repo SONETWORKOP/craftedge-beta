@@ -7,8 +7,8 @@
     "distance": {
       "air": {
         "fog_start": 0.3,
-        "fog_end": 0.82,
-        "fog_color": "#3C9E6F",
+        "fog_end": 0.8,
+        "fog_color": "#2F7F76",
         "render_distance_type": "render"
       }
     }

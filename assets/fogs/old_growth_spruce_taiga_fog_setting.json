@@ -2,19 +2,19 @@
   "format_version": "1.16.100",
   "minecraft:fog_settings": {
     "description": {
-      "identifier": "newb:fog_ocean_warm"
+      "identifier": "newb:fog_old_growth_spruce_taiga"
     },
     "distance": {
       "air": {
-        "fog_start": 0.8,
-        "fog_end": 1.0,
-        "fog_color": "#3EC9BF",
+        "fog_start": 0.4,
+        "fog_end": 0.88,
+        "fog_color": "#4F7F7A",
         "render_distance_type": "render"
       },
       "weather": {
-        "fog_start": 0.45,
-        "fog_end": 0.86,
-        "fog_color": "#3EC9BF",
+        "fog_start": 0.12,
+        "fog_end": 0.6,
+        "fog_color": "#4F7F7A",
         "render_distance_type": "render"
       }
     }

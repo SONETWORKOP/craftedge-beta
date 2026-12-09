@@ -6,7 +6,7 @@
     },
     "components": {
       "minecraft:fog_appearance": {
-        "fog_identifier": "newb:fog_highland"
+        "fog_identifier": "newb:fog_stony_peaks"
       }
     }
   }

@@ -2,13 +2,13 @@
   "format_version": "1.16.100",
   "minecraft:fog_settings": {
     "description": {
-      "identifier": "newb:fog_soul_sand"
+      "identifier": "newb:fog_crimson_forest"
     },
     "distance": {
       "air": {
-        "fog_start": 0.22,
-        "fog_end": 0.8,
-        "fog_color": "#4B7D8A",
+        "fog_start": 0.35,
+        "fog_end": 0.85,
+        "fog_color": "#7C2B35",
         "render_distance_type": "render"
       }
     }

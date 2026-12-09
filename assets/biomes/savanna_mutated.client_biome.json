@@ -6,7 +6,7 @@
     },
     "components": {
       "minecraft:fog_appearance": {
-        "fog_identifier": "newb:fog_savanna"
+        "fog_identifier": "newb:fog_windswept_savanna"
       }
     }
   }

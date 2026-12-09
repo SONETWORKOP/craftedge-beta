@@ -106,20 +106,20 @@ vec3 nlBiomeFogTint(vec3 fogCol, float edge) {
 nl_skycolor nlApplyBiomeHorizon(nl_skycolor s, nl_environment env) {
   if (env.nether || env.underwater) return s;
   float peak = max(max(env.fogCol.r, env.fogCol.g), env.fogCol.b);
-  float desert = max(nlBiomeFogWeight(env.fogCol, NL_DESERT_FOG_TAG, 0.20), nlBiomeFogWeight(env.fogCol, NL_DESERT_FOG_TAG_LINEAR, 0.20));
+  float desert = max(nlBiomeFogWeight(env.fogCol, NL_DESERT_FOG_TAG, 0.03), nlBiomeFogWeight(env.fogCol, NL_DESERT_FOG_TAG_LINEAR, 0.03));
   float desertMask = desert * NL_DESERT_HORIZON_MIX;
   vec3 chroma = env.fogCol / max(peak, 1e-4);
-  float taiga = max(nlBiomeFogWeight(env.fogCol, NL_TAIGA_FOG_TAG, 0.15), nlBiomeFogWeight(env.fogCol, NL_TAIGA_FOG_TAG_LINEAR, 0.15));
+  float taiga = max(nlBiomeFogWeight(env.fogCol, NL_TAIGA_FOG_TAG, 0.03), nlBiomeFogWeight(env.fogCol, NL_TAIGA_FOG_TAG_LINEAR, 0.03));
   taiga *= smoothstep(0.04, 0.10, chroma.b - chroma.r);
   taiga *= smoothstep(0.01, 0.05, chroma.g - chroma.r);
   taiga *= 1.0 - smoothstep(0.80, 0.95, peak);
   float taigaMask = taiga * NL_TAIGA_HORIZON_MIX;
-  float coldTaiga = max(nlBiomeFogWeight(env.fogCol, NL_COLD_TAIGA_FOG_TAG, 0.15), nlBiomeFogWeight(env.fogCol, NL_COLD_TAIGA_FOG_TAG_LINEAR, 0.15));
+  float coldTaiga = max(nlBiomeFogWeight(env.fogCol, NL_COLD_TAIGA_FOG_TAG, 0.03), nlBiomeFogWeight(env.fogCol, NL_COLD_TAIGA_FOG_TAG_LINEAR, 0.03));
   coldTaiga *= smoothstep(0.04, 0.10, chroma.b - chroma.r);
   coldTaiga *= smoothstep(0.01, 0.05, chroma.g - chroma.r);
   coldTaiga *= 1.0 - smoothstep(0.80, 0.95, peak);
   float coldTaigaMask = coldTaiga * NL_COLD_TAIGA_HORIZON_MIX;
-  float cherry = max(nlBiomeFogWeight(env.fogCol, NL_CHERRY_FOG_TAG, 0.18), nlBiomeFogWeight(env.fogCol, NL_CHERRY_FOG_TAG_LINEAR, 0.18));
+  float cherry = max(nlBiomeFogWeight(env.fogCol, NL_CHERRY_FOG_TAG, 0.035), nlBiomeFogWeight(env.fogCol, NL_CHERRY_FOG_TAG_LINEAR, 0.035));
   cherry *= smoothstep(0.04, 0.12, chroma.r - chroma.b);
   float cherryMask = cherry * NL_CHERRY_HORIZON_MIX;
   float customMask = max(max(desertMask, taigaMask), max(coldTaigaMask, cherryMask));

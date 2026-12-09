@@ -2,19 +2,19 @@
   "format_version": "1.16.100",
   "minecraft:fog_settings": {
     "description": {
-      "identifier": "newb:fog_cold_taiga"
+      "identifier": "newb:fog_windswept_savanna"
     },
     "distance": {
       "air": {
-        "fog_start": 0.2,
-        "fog_end": 0.8,
-        "fog_color": "#6F8FB0",
+        "fog_start": 0.92,
+        "fog_end": 1.0,
+        "fog_color": "#B08A62",
         "render_distance_type": "render"
       },
       "weather": {
-        "fog_start": 0.04,
-        "fog_end": 0.48,
-        "fog_color": "#6F8FB0",
+        "fog_start": 0.23,
+        "fog_end": 0.7,
+        "fog_color": "#B08A62",
         "render_distance_type": "render"
       }
     }

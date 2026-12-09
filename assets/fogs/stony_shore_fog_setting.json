@@ -2,19 +2,19 @@
   "format_version": "1.16.100",
   "minecraft:fog_settings": {
     "description": {
-      "identifier": "newb:fog_highland"
+      "identifier": "newb:fog_stony_shore"
     },
     "distance": {
       "air": {
-        "fog_start": 0.72,
-        "fog_end": 0.97,
-        "fog_color": "#B8CAD9",
+        "fog_start": 0.92,
+        "fog_end": 1.0,
+        "fog_color": "#A9AAA6",
         "render_distance_type": "render"
       },
       "weather": {
-        "fog_start": 0.36,
-        "fog_end": 0.82,
-        "fog_color": "#B8CAD9",
+        "fog_start": 0.23,
+        "fog_end": 0.7,
+        "fog_color": "#A9AAA6",
         "render_distance_type": "render"
       }
     }

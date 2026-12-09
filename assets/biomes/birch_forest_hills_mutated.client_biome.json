@@ -6,7 +6,7 @@
     },
     "components": {
       "minecraft:fog_appearance": {
-        "fog_identifier": "newb:fog_birch"
+        "fog_identifier": "newb:fog_old_growth_birch"
       }
     }
   }

@@ -2,13 +2,13 @@
   "format_version": "1.16.100",
   "minecraft:fog_settings": {
     "description": {
-      "identifier": "newb:fog_basalt"
+      "identifier": "newb:fog_soul_sand_valley"
     },
     "distance": {
       "air": {
-        "fog_start": 0.2,
-        "fog_end": 0.78,
-        "fog_color": "#5A544F",
+        "fog_start": 0.35,
+        "fog_end": 0.85,
+        "fog_color": "#5E7C8A",
         "render_distance_type": "render"
       }
     }

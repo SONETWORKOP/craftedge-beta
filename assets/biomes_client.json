@@ -4,12 +4,12 @@
       "water_surface_transparency": 0.65
     },
     "swampland": {
-      "water_surface_transparency": 0.94,
-      "fog_identifier": "newb:fog_swamp"
+      "fog_identifier": "newb:fog_swamp",
+      "water_surface_transparency": 0.94
     },
     "swampland_mutated": {
-      "water_surface_transparency": 0.94,
-      "fog_identifier": "newb:fog_swamp"
+      "fog_identifier": "newb:fog_swamp",
+      "water_surface_transparency": 0.94
     },
     "the_end": {
       "fog_identifier": "newb:fog_the_end"
@@ -21,13 +21,13 @@
       "fog_identifier": "newb:fog_taiga"
     },
     "minecraft:cold_taiga": {
-      "fog_identifier": "newb:fog_cold_taiga"
+      "fog_identifier": "newb:fog_snowy_taiga"
     },
     "minecraft:mega_taiga": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_old_growth_pine_taiga"
     },
     "minecraft:mega_spruce_taiga": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_old_growth_spruce_taiga"
     },
     "minecraft:desert_hills": {
       "fog_identifier": "newb:fog_desert"
@@ -42,22 +42,22 @@
       "fog_identifier": "newb:fog_taiga"
     },
     "minecraft:cold_taiga_hills": {
-      "fog_identifier": "newb:fog_cold_taiga"
+      "fog_identifier": "newb:fog_snowy_taiga"
     },
     "minecraft:cold_taiga_mutated": {
-      "fog_identifier": "newb:fog_cold_taiga"
+      "fog_identifier": "newb:fog_snowy_taiga"
     },
     "minecraft:mega_taiga_hills": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_old_growth_pine_taiga"
     },
     "minecraft:mega_taiga_mutated": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_old_growth_pine_taiga"
     },
     "minecraft:mega_spruce_taiga_hills": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_old_growth_spruce_taiga"
     },
     "minecraft:mega_spruce_taiga_mutated": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_old_growth_spruce_taiga"
     },
     "desert": {
       "fog_identifier": "newb:fog_desert"
@@ -66,13 +66,13 @@
       "fog_identifier": "newb:fog_taiga"
     },
     "cold_taiga": {
-      "fog_identifier": "newb:fog_cold_taiga"
+      "fog_identifier": "newb:fog_snowy_taiga"
     },
     "mega_taiga": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_old_growth_pine_taiga"
     },
     "mega_spruce_taiga": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_old_growth_spruce_taiga"
     },
     "desert_hills": {
       "fog_identifier": "newb:fog_desert"
@@ -87,40 +87,40 @@
       "fog_identifier": "newb:fog_taiga"
     },
     "cold_taiga_hills": {
-      "fog_identifier": "newb:fog_cold_taiga"
+      "fog_identifier": "newb:fog_snowy_taiga"
     },
     "cold_taiga_mutated": {
-      "fog_identifier": "newb:fog_cold_taiga"
+      "fog_identifier": "newb:fog_snowy_taiga"
     },
     "mega_taiga_hills": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_old_growth_pine_taiga"
     },
     "mega_taiga_mutated": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_old_growth_pine_taiga"
     },
     "mega_spruce_taiga_hills": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_old_growth_spruce_taiga"
     },
     "mega_spruce_taiga_mutated": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_old_growth_spruce_taiga"
     },
     "minecraft:snowy_taiga": {
-      "fog_identifier": "newb:fog_cold_taiga"
+      "fog_identifier": "newb:fog_snowy_taiga"
     },
     "snowy_taiga": {
-      "fog_identifier": "newb:fog_cold_taiga"
+      "fog_identifier": "newb:fog_snowy_taiga"
     },
     "minecraft:snowy_taiga_hills": {
-      "fog_identifier": "newb:fog_cold_taiga"
+      "fog_identifier": "newb:fog_snowy_taiga"
     },
     "snowy_taiga_hills": {
-      "fog_identifier": "newb:fog_cold_taiga"
+      "fog_identifier": "newb:fog_snowy_taiga"
     },
     "minecraft:snowy_taiga_mutated": {
-      "fog_identifier": "newb:fog_cold_taiga"
+      "fog_identifier": "newb:fog_snowy_taiga"
     },
     "snowy_taiga_mutated": {
-      "fog_identifier": "newb:fog_cold_taiga"
+      "fog_identifier": "newb:fog_snowy_taiga"
     },
     "minecraft:cherry_grove": {
       "fog_identifier": "newb:fog_cherry_grove"
@@ -135,22 +135,22 @@
       "fog_identifier": "newb:fog_badlands"
     },
     "bamboo_jungle": {
-      "fog_identifier": "newb:fog_jungle"
+      "fog_identifier": "newb:fog_bamboo_jungle"
     },
     "minecraft:bamboo_jungle": {
-      "fog_identifier": "newb:fog_jungle"
+      "fog_identifier": "newb:fog_bamboo_jungle"
     },
     "bamboo_jungle_hills": {
-      "fog_identifier": "newb:fog_jungle"
+      "fog_identifier": "newb:fog_bamboo_jungle"
     },
     "minecraft:bamboo_jungle_hills": {
-      "fog_identifier": "newb:fog_jungle"
+      "fog_identifier": "newb:fog_bamboo_jungle"
     },
     "basalt_deltas": {
-      "fog_identifier": "newb:fog_basalt"
+      "fog_identifier": "newb:fog_basalt_deltas"
     },
     "minecraft:basalt_deltas": {
-      "fog_identifier": "newb:fog_basalt"
+      "fog_identifier": "newb:fog_basalt_deltas"
     },
     "beach": {
       "fog_identifier": "newb:fog_beach"
@@ -159,46 +159,46 @@
       "fog_identifier": "newb:fog_beach"
     },
     "birch_forest": {
-      "fog_identifier": "newb:fog_birch"
+      "fog_identifier": "newb:fog_birch_forest"
     },
     "minecraft:birch_forest": {
-      "fog_identifier": "newb:fog_birch"
+      "fog_identifier": "newb:fog_birch_forest"
     },
     "birch_forest_hills": {
-      "fog_identifier": "newb:fog_birch"
+      "fog_identifier": "newb:fog_birch_forest"
     },
     "minecraft:birch_forest_hills": {
-      "fog_identifier": "newb:fog_birch"
+      "fog_identifier": "newb:fog_birch_forest"
     },
     "birch_forest_hills_mutated": {
-      "fog_identifier": "newb:fog_birch"
+      "fog_identifier": "newb:fog_old_growth_birch"
     },
     "minecraft:birch_forest_hills_mutated": {
-      "fog_identifier": "newb:fog_birch"
+      "fog_identifier": "newb:fog_old_growth_birch"
     },
     "birch_forest_mutated": {
-      "fog_identifier": "newb:fog_birch"
+      "fog_identifier": "newb:fog_old_growth_birch"
     },
     "minecraft:birch_forest_mutated": {
-      "fog_identifier": "newb:fog_birch"
+      "fog_identifier": "newb:fog_old_growth_birch"
     },
     "cold_beach": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_snowy_beach"
     },
     "minecraft:cold_beach": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_snowy_beach"
     },
     "cold_ocean": {
-      "fog_identifier": "newb:fog_ocean_cold"
+      "fog_identifier": "newb:fog_cold_ocean"
     },
     "minecraft:cold_ocean": {
-      "fog_identifier": "newb:fog_ocean_cold"
+      "fog_identifier": "newb:fog_cold_ocean"
     },
     "crimson_forest": {
-      "fog_identifier": "newb:fog_crimson"
+      "fog_identifier": "newb:fog_crimson_forest"
     },
     "minecraft:crimson_forest": {
-      "fog_identifier": "newb:fog_crimson"
+      "fog_identifier": "newb:fog_crimson_forest"
     },
     "dark_forest": {
       "fog_identifier": "newb:fog_dark_forest"
@@ -213,10 +213,10 @@
       "fog_identifier": "newb:fog_dark_forest"
     },
     "deep_cold_ocean": {
-      "fog_identifier": "newb:fog_ocean_cold"
+      "fog_identifier": "newb:fog_deep_cold_ocean"
     },
     "minecraft:deep_cold_ocean": {
-      "fog_identifier": "newb:fog_ocean_cold"
+      "fog_identifier": "newb:fog_deep_cold_ocean"
     },
     "deep_dark": {
       "fog_identifier": "newb:fog_deep_dark"
@@ -225,76 +225,76 @@
       "fog_identifier": "newb:fog_deep_dark"
     },
     "deep_frozen_ocean": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_deep_frozen_ocean"
     },
     "minecraft:deep_frozen_ocean": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_deep_frozen_ocean"
     },
     "deep_lukewarm_ocean": {
-      "fog_identifier": "newb:fog_ocean_warm"
+      "fog_identifier": "newb:fog_deep_lukewarm_ocean"
     },
     "minecraft:deep_lukewarm_ocean": {
-      "fog_identifier": "newb:fog_ocean_warm"
+      "fog_identifier": "newb:fog_deep_lukewarm_ocean"
     },
     "deep_ocean": {
-      "fog_identifier": "newb:fog_ocean"
+      "fog_identifier": "newb:fog_deep_ocean"
     },
     "minecraft:deep_ocean": {
-      "fog_identifier": "newb:fog_ocean"
+      "fog_identifier": "newb:fog_deep_ocean"
     },
     "deep_warm_ocean": {
-      "fog_identifier": "newb:fog_ocean_warm"
+      "fog_identifier": "newb:fog_warm_ocean"
     },
     "minecraft:deep_warm_ocean": {
-      "fog_identifier": "newb:fog_ocean_warm"
+      "fog_identifier": "newb:fog_warm_ocean"
     },
     "dripstone_caves": {
-      "fog_identifier": "newb:fog_dripstone"
+      "fog_identifier": "newb:fog_dripstone_caves"
     },
     "minecraft:dripstone_caves": {
-      "fog_identifier": "newb:fog_dripstone"
+      "fog_identifier": "newb:fog_dripstone_caves"
     },
     "eroded_badlands": {
-      "fog_identifier": "newb:fog_badlands"
+      "fog_identifier": "newb:fog_eroded_badlands"
     },
     "minecraft:eroded_badlands": {
-      "fog_identifier": "newb:fog_badlands"
+      "fog_identifier": "newb:fog_eroded_badlands"
     },
     "extreme_hills": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_windswept_hills"
     },
     "minecraft:extreme_hills": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_windswept_hills"
     },
     "extreme_hills_edge": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_windswept_hills"
     },
     "minecraft:extreme_hills_edge": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_windswept_hills"
     },
     "extreme_hills_mutated": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_windswept_gravelly_hills"
     },
     "minecraft:extreme_hills_mutated": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_windswept_gravelly_hills"
     },
     "extreme_hills_plus_trees": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_windswept_forest"
     },
     "minecraft:extreme_hills_plus_trees": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_windswept_forest"
     },
     "extreme_hills_plus_trees_mutated": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_windswept_forest"
     },
     "minecraft:extreme_hills_plus_trees_mutated": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_windswept_forest"
     },
     "flower_forest": {
-      "fog_identifier": "newb:fog_forest"
+      "fog_identifier": "newb:fog_flower_forest"
     },
     "minecraft:flower_forest": {
-      "fog_identifier": "newb:fog_forest"
+      "fog_identifier": "newb:fog_flower_forest"
     },
     "forest": {
       "fog_identifier": "newb:fog_forest"
@@ -315,34 +315,34 @@
       "fog_identifier": "newb:fog_forest"
     },
     "frozen_ocean": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_frozen_ocean"
     },
     "minecraft:frozen_ocean": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_frozen_ocean"
     },
     "frozen_peaks": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_frozen_peaks"
     },
     "minecraft:frozen_peaks": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_frozen_peaks"
     },
     "frozen_river": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_frozen_river"
     },
     "minecraft:frozen_river": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_frozen_river"
     },
     "gravelly_mountains": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_windswept_gravelly_hills"
     },
     "minecraft:gravelly_mountains": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_windswept_gravelly_hills"
     },
     "grove": {
-      "fog_identifier": "newb:fog_meadow_grove"
+      "fog_identifier": "newb:fog_grove"
     },
     "minecraft:grove": {
-      "fog_identifier": "newb:fog_meadow_grove"
+      "fog_identifier": "newb:fog_grove"
     },
     "hell": {
       "fog_identifier": "newb:fog_nether_wastes"
@@ -351,34 +351,34 @@
       "fog_identifier": "newb:fog_nether_wastes"
     },
     "ice_caves": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_ice_caves"
     },
     "minecraft:ice_caves": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_ice_caves"
     },
     "ice_mountains": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_snowy_plains"
     },
     "minecraft:ice_mountains": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_snowy_plains"
     },
     "ice_plains": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_snowy_plains"
     },
     "minecraft:ice_plains": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_snowy_plains"
     },
     "ice_plains_spikes": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_ice_spikes"
     },
     "minecraft:ice_plains_spikes": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_ice_spikes"
     },
     "jagged_peaks": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_jagged_peaks"
     },
     "minecraft:jagged_peaks": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_jagged_peaks"
     },
     "jungle": {
       "fog_identifier": "newb:fog_jungle"
@@ -387,16 +387,16 @@
       "fog_identifier": "newb:fog_jungle"
     },
     "jungle_edge": {
-      "fog_identifier": "newb:fog_jungle"
+      "fog_identifier": "newb:fog_sparse_jungle"
     },
     "minecraft:jungle_edge": {
-      "fog_identifier": "newb:fog_jungle"
+      "fog_identifier": "newb:fog_sparse_jungle"
     },
     "jungle_edge_mutated": {
-      "fog_identifier": "newb:fog_jungle"
+      "fog_identifier": "newb:fog_sparse_jungle"
     },
     "minecraft:jungle_edge_mutated": {
-      "fog_identifier": "newb:fog_jungle"
+      "fog_identifier": "newb:fog_sparse_jungle"
     },
     "jungle_hills": {
       "fog_identifier": "newb:fog_jungle"
@@ -411,16 +411,16 @@
       "fog_identifier": "newb:fog_jungle"
     },
     "legacy_frozen_ocean": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_frozen_ocean"
     },
     "minecraft:legacy_frozen_ocean": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_frozen_ocean"
     },
     "lukewarm_ocean": {
-      "fog_identifier": "newb:fog_ocean_warm"
+      "fog_identifier": "newb:fog_lukewarm_ocean"
     },
     "minecraft:lukewarm_ocean": {
-      "fog_identifier": "newb:fog_ocean_warm"
+      "fog_identifier": "newb:fog_lukewarm_ocean"
     },
     "lush_caves": {
       "fog_identifier": "newb:fog_lush_caves"
@@ -429,16 +429,16 @@
       "fog_identifier": "newb:fog_lush_caves"
     },
     "mangrove_swamp": {
-      "fog_identifier": "newb:fog_swamp"
+      "fog_identifier": "newb:fog_mangrove_swamp"
     },
     "minecraft:mangrove_swamp": {
-      "fog_identifier": "newb:fog_swamp"
+      "fog_identifier": "newb:fog_mangrove_swamp"
     },
     "meadow": {
-      "fog_identifier": "newb:fog_meadow_grove"
+      "fog_identifier": "newb:fog_meadow"
     },
     "minecraft:meadow": {
-      "fog_identifier": "newb:fog_meadow_grove"
+      "fog_identifier": "newb:fog_meadow"
     },
     "mesa": {
       "fog_identifier": "newb:fog_badlands"
@@ -447,10 +447,10 @@
       "fog_identifier": "newb:fog_badlands"
     },
     "mesa_bryce": {
-      "fog_identifier": "newb:fog_badlands"
+      "fog_identifier": "newb:fog_eroded_badlands"
     },
     "minecraft:mesa_bryce": {
-      "fog_identifier": "newb:fog_badlands"
+      "fog_identifier": "newb:fog_eroded_badlands"
     },
     "mesa_mutated": {
       "fog_identifier": "newb:fog_badlands"
@@ -471,16 +471,16 @@
       "fog_identifier": "newb:fog_badlands"
     },
     "mesa_plateau_stone": {
-      "fog_identifier": "newb:fog_badlands"
+      "fog_identifier": "newb:fog_wooded_badlands"
     },
     "minecraft:mesa_plateau_stone": {
-      "fog_identifier": "newb:fog_badlands"
+      "fog_identifier": "newb:fog_wooded_badlands"
     },
     "mesa_plateau_stone_mutated": {
-      "fog_identifier": "newb:fog_badlands"
+      "fog_identifier": "newb:fog_wooded_badlands"
     },
     "minecraft:mesa_plateau_stone_mutated": {
-      "fog_identifier": "newb:fog_badlands"
+      "fog_identifier": "newb:fog_wooded_badlands"
     },
     "modified_badlands_plateau": {
       "fog_identifier": "newb:fog_badlands"
@@ -489,40 +489,40 @@
       "fog_identifier": "newb:fog_badlands"
     },
     "mountain_edge": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_windswept_hills"
     },
     "minecraft:mountain_edge": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_windswept_hills"
     },
     "mountains": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_windswept_hills"
     },
     "minecraft:mountains": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_windswept_hills"
     },
     "mushroom_field_shore": {
-      "fog_identifier": "newb:fog_mushroom"
+      "fog_identifier": "newb:fog_mushroom_fields"
     },
     "minecraft:mushroom_field_shore": {
-      "fog_identifier": "newb:fog_mushroom"
+      "fog_identifier": "newb:fog_mushroom_fields"
     },
     "mushroom_fields": {
-      "fog_identifier": "newb:fog_mushroom"
+      "fog_identifier": "newb:fog_mushroom_fields"
     },
     "minecraft:mushroom_fields": {
-      "fog_identifier": "newb:fog_mushroom"
+      "fog_identifier": "newb:fog_mushroom_fields"
     },
     "mushroom_island": {
-      "fog_identifier": "newb:fog_mushroom"
+      "fog_identifier": "newb:fog_mushroom_fields"
     },
     "minecraft:mushroom_island": {
-      "fog_identifier": "newb:fog_mushroom"
+      "fog_identifier": "newb:fog_mushroom_fields"
     },
     "mushroom_island_shore": {
-      "fog_identifier": "newb:fog_mushroom"
+      "fog_identifier": "newb:fog_mushroom_fields"
     },
     "minecraft:mushroom_island_shore": {
-      "fog_identifier": "newb:fog_mushroom"
+      "fog_identifier": "newb:fog_mushroom_fields"
     },
     "nether": {
       "fog_identifier": "newb:fog_nether_wastes"
@@ -543,22 +543,22 @@
       "fog_identifier": "newb:fog_ocean"
     },
     "old_growth_birch_forest": {
-      "fog_identifier": "newb:fog_birch"
+      "fog_identifier": "newb:fog_old_growth_birch"
     },
     "minecraft:old_growth_birch_forest": {
-      "fog_identifier": "newb:fog_birch"
+      "fog_identifier": "newb:fog_old_growth_birch"
     },
     "old_growth_pine_taiga": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_old_growth_pine_taiga"
     },
     "minecraft:old_growth_pine_taiga": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_old_growth_pine_taiga"
     },
     "old_growth_spruce_taiga": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_old_growth_spruce_taiga"
     },
     "minecraft:old_growth_spruce_taiga": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_old_growth_spruce_taiga"
     },
     "pale_garden": {
       "fog_identifier": "newb:fog_pale_garden"
@@ -579,16 +579,16 @@
       "fog_identifier": "newb:fog_plains"
     },
     "redwood_taiga_hills_mutated": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_old_growth_pine_taiga"
     },
     "minecraft:redwood_taiga_hills_mutated": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_old_growth_pine_taiga"
     },
     "redwood_taiga_mutated": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_old_growth_pine_taiga"
     },
     "minecraft:redwood_taiga_mutated": {
-      "fog_identifier": "newb:fog_taiga"
+      "fog_identifier": "newb:fog_old_growth_pine_taiga"
     },
     "river": {
       "fog_identifier": "newb:fog_river"
@@ -615,94 +615,94 @@
       "fog_identifier": "newb:fog_savanna"
     },
     "savanna_mutated": {
-      "fog_identifier": "newb:fog_savanna"
+      "fog_identifier": "newb:fog_windswept_savanna"
     },
     "minecraft:savanna_mutated": {
-      "fog_identifier": "newb:fog_savanna"
+      "fog_identifier": "newb:fog_windswept_savanna"
     },
     "savanna_plateau": {
-      "fog_identifier": "newb:fog_savanna"
+      "fog_identifier": "newb:fog_savanna_plateau"
     },
     "minecraft:savanna_plateau": {
-      "fog_identifier": "newb:fog_savanna"
+      "fog_identifier": "newb:fog_savanna_plateau"
     },
     "savanna_plateau_mutated": {
-      "fog_identifier": "newb:fog_savanna"
+      "fog_identifier": "newb:fog_savanna_plateau"
     },
     "minecraft:savanna_plateau_mutated": {
-      "fog_identifier": "newb:fog_savanna"
+      "fog_identifier": "newb:fog_savanna_plateau"
     },
     "shattered_savanna": {
-      "fog_identifier": "newb:fog_savanna"
+      "fog_identifier": "newb:fog_windswept_savanna"
     },
     "minecraft:shattered_savanna": {
-      "fog_identifier": "newb:fog_savanna"
+      "fog_identifier": "newb:fog_windswept_savanna"
     },
     "shattered_savanna_plateau": {
-      "fog_identifier": "newb:fog_savanna"
+      "fog_identifier": "newb:fog_savanna_plateau"
     },
     "minecraft:shattered_savanna_plateau": {
-      "fog_identifier": "newb:fog_savanna"
+      "fog_identifier": "newb:fog_savanna_plateau"
     },
     "snowy_beach": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_snowy_beach"
     },
     "minecraft:snowy_beach": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_snowy_beach"
     },
     "snowy_plains": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_snowy_plains"
     },
     "minecraft:snowy_plains": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_snowy_plains"
     },
     "snowy_slopes": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_snowy_slopes"
     },
     "minecraft:snowy_slopes": {
-      "fog_identifier": "newb:fog_snowy"
+      "fog_identifier": "newb:fog_snowy_slopes"
     },
     "soul_sand_valley": {
-      "fog_identifier": "newb:fog_soul_sand"
+      "fog_identifier": "newb:fog_soul_sand_valley"
     },
     "minecraft:soul_sand_valley": {
-      "fog_identifier": "newb:fog_soul_sand"
+      "fog_identifier": "newb:fog_soul_sand_valley"
     },
     "soulsand_valley": {
-      "fog_identifier": "newb:fog_soul_sand"
+      "fog_identifier": "newb:fog_soul_sand_valley"
     },
     "minecraft:soulsand_valley": {
-      "fog_identifier": "newb:fog_soul_sand"
+      "fog_identifier": "newb:fog_soul_sand_valley"
     },
     "sparse_jungle": {
-      "fog_identifier": "newb:fog_jungle"
+      "fog_identifier": "newb:fog_sparse_jungle"
     },
     "minecraft:sparse_jungle": {
-      "fog_identifier": "newb:fog_jungle"
+      "fog_identifier": "newb:fog_sparse_jungle"
     },
     "stone_beach": {
-      "fog_identifier": "newb:fog_beach"
+      "fog_identifier": "newb:fog_stony_shore"
     },
     "minecraft:stone_beach": {
-      "fog_identifier": "newb:fog_beach"
+      "fog_identifier": "newb:fog_stony_shore"
     },
     "stony_peaks": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_stony_peaks"
     },
     "minecraft:stony_peaks": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_stony_peaks"
     },
     "stony_shore": {
-      "fog_identifier": "newb:fog_beach"
+      "fog_identifier": "newb:fog_stony_shore"
     },
     "minecraft:stony_shore": {
-      "fog_identifier": "newb:fog_beach"
+      "fog_identifier": "newb:fog_stony_shore"
     },
     "sunflower_plains": {
-      "fog_identifier": "newb:fog_plains"
+      "fog_identifier": "newb:fog_sunflower_plains"
     },
     "minecraft:sunflower_plains": {
-      "fog_identifier": "newb:fog_plains"
+      "fog_identifier": "newb:fog_sunflower_plains"
     },
     "swamp": {
       "fog_identifier": "newb:fog_swamp"
@@ -723,73 +723,73 @@
       "fog_identifier": "newb:fog_swamp"
     },
     "tall_birch_forest": {
-      "fog_identifier": "newb:fog_birch"
+      "fog_identifier": "newb:fog_old_growth_birch"
     },
     "minecraft:tall_birch_forest": {
-      "fog_identifier": "newb:fog_birch"
+      "fog_identifier": "newb:fog_old_growth_birch"
     },
     "tall_birch_hills": {
-      "fog_identifier": "newb:fog_birch"
+      "fog_identifier": "newb:fog_old_growth_birch"
     },
     "minecraft:tall_birch_hills": {
-      "fog_identifier": "newb:fog_birch"
+      "fog_identifier": "newb:fog_old_growth_birch"
     },
     "minecraft:the_end": {
       "fog_identifier": "newb:fog_the_end"
     },
     "warm_ocean": {
-      "fog_identifier": "newb:fog_ocean_warm"
+      "fog_identifier": "newb:fog_warm_ocean"
     },
     "minecraft:warm_ocean": {
-      "fog_identifier": "newb:fog_ocean_warm"
+      "fog_identifier": "newb:fog_warm_ocean"
     },
     "warped_forest": {
-      "fog_identifier": "newb:fog_warped"
+      "fog_identifier": "newb:fog_warped_forest"
     },
     "minecraft:warped_forest": {
-      "fog_identifier": "newb:fog_warped"
+      "fog_identifier": "newb:fog_warped_forest"
     },
     "windswept_forest": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_windswept_forest"
     },
     "minecraft:windswept_forest": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_windswept_forest"
     },
     "windswept_gravelly_hills": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_windswept_gravelly_hills"
     },
     "minecraft:windswept_gravelly_hills": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_windswept_gravelly_hills"
     },
     "windswept_hills": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_windswept_hills"
     },
     "minecraft:windswept_hills": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_windswept_hills"
     },
     "windswept_savanna": {
-      "fog_identifier": "newb:fog_savanna"
+      "fog_identifier": "newb:fog_windswept_savanna"
     },
     "minecraft:windswept_savanna": {
-      "fog_identifier": "newb:fog_savanna"
+      "fog_identifier": "newb:fog_windswept_savanna"
     },
     "wooded_badlands": {
-      "fog_identifier": "newb:fog_badlands"
+      "fog_identifier": "newb:fog_wooded_badlands"
     },
     "minecraft:wooded_badlands": {
-      "fog_identifier": "newb:fog_badlands"
+      "fog_identifier": "newb:fog_wooded_badlands"
     },
     "wooded_badlands_plateau": {
-      "fog_identifier": "newb:fog_badlands"
+      "fog_identifier": "newb:fog_wooded_badlands"
     },
     "minecraft:wooded_badlands_plateau": {
-      "fog_identifier": "newb:fog_badlands"
+      "fog_identifier": "newb:fog_wooded_badlands"
     },
     "wooded_mountains": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_windswept_forest"
     },
     "minecraft:wooded_mountains": {
-      "fog_identifier": "newb:fog_highland"
+      "fog_identifier": "newb:fog_windswept_forest"
     }
   }
 }

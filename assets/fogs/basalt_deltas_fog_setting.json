@@ -2,13 +2,13 @@
   "format_version": "1.16.100",
   "minecraft:fog_settings": {
     "description": {
-      "identifier": "newb:fog_dripstone"
+      "identifier": "newb:fog_basalt_deltas"
     },
     "distance": {
       "air": {
-        "fog_start": 0.44,
-        "fog_end": 0.9,
-        "fog_color": "#C0A07E",
+        "fog_start": 0.35,
+        "fog_end": 0.85,
+        "fog_color": "#55524F",
         "render_distance_type": "render"
       }
     }
