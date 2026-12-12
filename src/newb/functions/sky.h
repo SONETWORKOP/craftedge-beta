@@ -299,6 +299,47 @@ vec3 renderOverworldSky(nl_skycolor skyCol, nl_environment env, vec3 viewDir, bo
   return sky;
 }
 
+#ifdef NL_SKY_GODRAY
+vec3 nlSkyGodRay(vec3 dir, nl_environment env, highp float t) {
+  if (env.nether || env.end || env.underwater || dir.y <= 0.0) {
+    return vec3_splat(0.0);
+  }
+
+  float sunVis = smoothstep(-0.10, 0.08, env.sunDir.y);
+  sunVis *= 1.0 - 0.90*env.rainFactor;
+  if (sunVis <= 0.001) {
+    return vec3_splat(0.0);
+  }
+
+  vec3 S = normalize(env.sunDir);
+  vec3 up = abs(S.y) > 0.96 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0);
+  vec3 R = normalize(cross(up, S));
+  vec3 U = cross(S, R);
+
+  float z = dot(dir, S);
+  float ang = atan2(dot(dir, U), dot(dir, R));
+  float rad = acos(clamp(z, -1.0, 1.0));
+
+  float w1 = 0.45*sin(ang*1.7 + t*0.011) + 0.20*sin(ang*3.1 - t*0.017);
+  float w2 = 0.30*sin(ang*2.3 - t*0.013) + 0.15*sin(ang*4.7 + t*0.019);
+  float b1 = 0.5 + 0.5*cos(ang*2.6 + w1 + 0.8);
+  float b2 = 0.5 + 0.5*cos(ang*5.1 + w2 + 2.4);
+  float b3 = 0.5 + 0.5*cos(ang*8.3 - w1*0.7 + 4.1);
+  float shafts = 0.56*b1 + 0.28*b2 + 0.16*b3;
+  shafts = smoothstep(NL_SKY_GODRAY_THRESHOLD, 0.78, shafts);
+
+  float forward = smoothstep(-0.45, 0.05, z);
+  float horizon = smoothstep(-0.03, 0.08, dir.y);
+  float nearSun = 0.38 + 0.62*exp(-rad*rad*1.4);
+  float dusk = 1.0 - smoothstep(-0.02, 0.55, env.sunDir.y);
+  float lowSun = 0.58 + 0.42*dusk;
+
+  float amount = NL_SKY_GODRAY*sunVis*forward*horizon*nearSun*lowSun*shafts;
+  vec3 tint = mix(vec3(1.0, 0.95, 0.80), vec3(1.0, 0.68, 0.34), dusk);
+  return tint*amount;
+}
+#endif
+
 vec3 renderEndSky(vec3 horizonCol, vec3 zenithCol, vec3 viewDir, float t) {
   t *= 0.1;
   float a = atan2(viewDir.x, viewDir.z);

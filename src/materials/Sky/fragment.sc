@@ -229,6 +229,10 @@ void main() {
       skyColor *= mix(1.0, NL_DUSK_DARKNESS, duskDark);
     #endif
 
+    #ifdef NL_SKY_GODRAY
+      skyColor += nlSkyGodRay(viewDir, env, v_underwaterRainTimeDay.z);
+    #endif
+
     #ifdef NL_GALAXY_STARS
       skyColor += NL_GALAXY_STARS*nlRenderGalaxy(viewDir, env.fogCol, env, v_underwaterRainTimeDay.z);
     #endif
