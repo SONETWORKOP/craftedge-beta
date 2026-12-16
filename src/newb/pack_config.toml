@@ -1,5 +1,5 @@
 name = "CraftEdge Visuals"
-version = [1, 0, 5]
+version = [1, 0, 6]
 min_supported_mc_version = [1, 26, 60]
 description = '''
 §c%w
