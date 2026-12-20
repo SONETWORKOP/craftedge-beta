@@ -144,9 +144,9 @@
 #define NL_DAY_ZENITH_COL    vec3(0.3,0.9,2.0)
 #define NL_DAY_HORIZON_COL   vec3(1.0,1.6,1.8)
 #define NL_DAY_EDGE_COL      vec3(1.44,1.56,1.62)
-#define NL_NIGHT_ZENITH_COL  vec3(0.03,0.15,0.29)    // deep cyan zenith (beta)
-#define NL_NIGHT_HORIZON_COL vec3(0.045,0.23,0.36)   // cyan horizon (beta)
-#define NL_NIGHT_EDGE_COL    vec3(0.06,0.29,0.41)    // bright cyan edge (beta)
+#define NL_NIGHT_ZENITH_COL  vec3(0.024,0.12,0.23)   // deep cyan zenith (beta)
+#define NL_NIGHT_HORIZON_COL vec3(0.036,0.184,0.29)  // cyan horizon (beta)
+#define NL_NIGHT_EDGE_COL    vec3(0.048,0.23,0.33)   // bright cyan edge (beta)
 /* Raat ke clouds ka fixed rang - halka cyan (din me asar nahi) */
 #define NL_NIGHT_CLOUD_COL   vec3(0.55,0.75,0.88)    // halka cyan night clouds
 #define NL_NIGHT_CLOUD_BLEND 0.65  // raat me kitna cyan mix ho
@@ -155,9 +155,9 @@
 /* Night sky band - simple dusty band only, no galaxy texture/stars */
 #define NL_NIGHT_BAND
 #define NL_NIGHT_BAND_WIDTH 2.2    // 1.0 thin line ~ 3.0 wide band
-#define NL_NIGHT_BAND_POWER 1.35   // 0.3 subtle ~ 1.2 strong
-#define NL_NIGHT_BAND_COL vec3(0.48,0.20,0.33)      // display-space deep plum
-#define NL_NIGHT_BAND_GLOW_COL vec3(0.24,0.09,0.22) // display-space soft glow
+#define NL_NIGHT_BAND_POWER 1.0    // 0.3 subtle ~ 1.2 strong
+#define NL_NIGHT_BAND_COL vec3(0.44,0.18,0.30)      // display-space deep plum
+#define NL_NIGHT_BAND_GLOW_COL vec3(0.22,0.08,0.20) // display-space soft glow
 #define NL_RAIN_ZENITH_COL   vec3(0.47,0.51,0.56)
 #define NL_RAIN_HORIZON_COL  vec3(0.30,0.48,0.70)
 #define NL_DESERT_FOG_TAG vec3(1.0,0.905,0.709)
@@ -205,9 +205,9 @@
 #define NL_HSPE_DAY_HORIZON   vec3(0.2,0.65,0.95)
 #define NL_HSPE_DAY_ZENITH    vec3(0.2,0.45,0.75)
 // night (beta cyan - HSPE gradient ke saath)
-#define NL_HSPE_NIGHT_EDGE    vec3(0.075,0.47,0.54)
-#define NL_HSPE_NIGHT_HORIZON vec3(0.05,0.38,0.49)
-#define NL_HSPE_NIGHT_ZENITH  vec3(0.03,0.29,0.41)
+#define NL_HSPE_NIGHT_EDGE    vec3(0.06,0.38,0.43)
+#define NL_HSPE_NIGHT_HORIZON vec3(0.04,0.30,0.39)
+#define NL_HSPE_NIGHT_ZENITH  vec3(0.024,0.23,0.33)
 // dusk / dawn
 #define NL_HSPE_DUSK_EDGE     vec3(1.1,0.95,0.7)
 #define NL_HSPE_DUSK_HORIZON  vec3(1.0,1.0,1.0)
