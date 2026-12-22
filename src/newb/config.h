@@ -31,13 +31,13 @@
 #define NL_TONEMAP_TYPE 5              // 1:Exponential, 2:Reinhard, 3:Extended Reinhard, 4:ACES, 5:HSPE ACES, 6:HSPE Filmic
 #define NL_GAMMA 2.0                   // 0.3 low ~ 2.0 high (HSPE uses 2.0)
 //#define NL_EXPOSURE 1.3              // [toggle] 0.5 dark ~ 3.0 bright
-#define NL_SATURATION 1.125            // [toggle] 0.0 grayscale ~ 4.0 super saturated (HSPE block saturation)
+#define NL_SATURATION 1.35             // [toggle] 0.0 grayscale ~ 4.0 super saturated (HSPE block saturation)
 //#define NL_TINT                      // [toggle] enable light/dark tone tinting
 #define NL_TINT_LOW  vec3(0.3,0.5,1.4) // color tint for dark tone
 #define NL_TINT_HIGH vec3(1.4,0.7,0.3) // color tint for light tone
 
 /* Lighting */
-#define NL_SUNLIGHT_INTENSITY   3.3  // 1.0 weak ~ 5.0 bright
+#define NL_SUNLIGHT_INTENSITY   4.0  // 1.0 weak ~ 5.0 bright
 #define NL_TORCHLIGHT_INTENSITY 1.0  // 0.5 weak ~ 3.0 bright
 #define NL_SHADOW_INTENSITY     0.9  // 0.0 no shadow ~ 1.0 strong shadow
 #define NL_SHADOW_QUALITY_STEPS       // [toggle] 1.16-style fine shadow gradient steps
@@ -56,7 +56,7 @@
 
 /* Sun/moon light color */
 #define NL_DAWN_SUNLIGHT_COL   vec3(1.25,0.55,0.58) // sunrise/sunset sunlight tint
-#define NL_NOON_SUNLIGHT_COL   vec3(1.0,0.75,0.57)
+#define NL_NOON_SUNLIGHT_COL   vec3(1.08,0.84,0.62)
 #define NL_NIGHT_MOONLIGHT_COL vec3(0.004,0.01,0.07)
 
 /* Torch colors */
@@ -141,9 +141,9 @@
 #define NL_DAWN_ZENITH_COL   vec3(0.1,0.4,0.7)   // original HSPE dawn zenith
 #define NL_DAWN_HORIZON_COL  vec3(3.0,0.4,0.4)   // original HSPE dawn horizon
 #define NL_DAWN_EDGE_COL     vec3(2.0,0.8,0.8)   // original HSPE dawn edge
-#define NL_DAY_ZENITH_COL    vec3(0.3,0.9,2.0)
-#define NL_DAY_HORIZON_COL   vec3(1.0,1.6,1.8)
-#define NL_DAY_EDGE_COL      vec3(1.44,1.56,1.62)
+#define NL_DAY_ZENITH_COL    vec3(0.24,0.85,2.1)
+#define NL_DAY_HORIZON_COL   vec3(0.92,1.62,1.9)
+#define NL_DAY_EDGE_COL      vec3(1.5,1.65,1.75)
 #define NL_NIGHT_ZENITH_COL  vec3(0.024,0.12,0.23)   // deep cyan zenith (beta)
 #define NL_NIGHT_HORIZON_COL vec3(0.036,0.184,0.29)  // cyan horizon (beta)
 #define NL_NIGHT_EDGE_COL    vec3(0.048,0.23,0.33)   // bright cyan edge (beta)
@@ -201,9 +201,9 @@
 #define NL_HSPE_SUN_GLOW 1.5        // 0.0 no glow ~ 1.5 strong sun/moon glow
 
 // day
-#define NL_HSPE_DAY_EDGE      vec3(0.8,0.9,1.0)
-#define NL_HSPE_DAY_HORIZON   vec3(0.2,0.65,0.95)
-#define NL_HSPE_DAY_ZENITH    vec3(0.2,0.45,0.75)
+#define NL_HSPE_DAY_EDGE      vec3(0.9,1.02,1.1)
+#define NL_HSPE_DAY_HORIZON   vec3(0.16,0.68,1.05)
+#define NL_HSPE_DAY_ZENITH    vec3(0.14,0.48,0.85)
 // night (beta cyan - HSPE gradient ke saath)
 #define NL_HSPE_NIGHT_EDGE    vec3(0.06,0.38,0.43)
 #define NL_HSPE_NIGHT_HORIZON vec3(0.04,0.30,0.39)
@@ -255,8 +255,8 @@
 #define NL_WATER_AURORA_MIRROR 0.55     // paani me aurora aks kitna tez
 //#define NL_WATER_WAVE               // OFF: water wave band (flat paani)
 //#define NL_WATER_REFL_MASK          // OFF: full reflection instead of patchy masked reflection
-#define NL_WATER_TINT vec3(0.30,0.78,0.92)  // clear tropical blue
-#define NL_WATER_SURFACE_TINT vec3(0.74,0.90,1.18) // thoda blue water surface
+#define NL_WATER_TINT vec3(0.10,0.72,0.52)  // emerald water
+#define NL_WATER_SURFACE_TINT vec3(0.62,1.05,0.85) // thoda emerald water surface
 #define NL_WATER_GLITTER 1.25           // sun glitter tez
 
 /* HSPE water (ported from HSPE shader) */
@@ -409,7 +409,7 @@
 
 /* Ground reflection - reflective wet ground (beta) */
 //#define NL_NO_GROUND_REFL            // [toggle] disable ground/rain reflections only
-#define NL_GROUND_REFL 1.0              // reflection strength (beta: 0.3)
+#define NL_GROUND_REFL 0.6              // reflection strength (beta: 0.3)
 #define NL_GROUND_RAIN_WETNESS 1.2     // puddle reflections while raining
 #define NL_GROUND_RAIN_PUDDLES 0.9     // more scattered, natural puddle shapes
 

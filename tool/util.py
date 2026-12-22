@@ -4,19 +4,9 @@ import pickle
 import platform
 
 CONF_FILE = "tool/data/.builder.pkl"
-NS_DEV_ASSET_URL_PREFIX = "https://api.github.com/repos/devendrn/newb-shader/releases/assets/"
 NS_DEV_RELEASE = "https://github.com/devendrn/newb-shader/releases/download/dev/"
-NS_DEV_MAT_SRC_URL = "local://26.60-material.json.zip"
-NS_DEV_MAT_SRC_PATH = os.path.join('tool', 'materials', '26.60-material.json.zip')
-NS_DEV_MAT_SRC_SHA256 = None  # codeload zips are regenerated (hash unstable) - skip check
-NS_DEV_SHADERC_ASSETS = {
-    "android-arm": "186072253",
-    "android-arm64": "186072261",
-    "linux-x64": "186072267",
-    "osx-x64": "186072230",
-    "win-x64.exe": "186072277",
-}
-NS_DEV_SHADERC_URL_PREFIX = NS_DEV_ASSET_URL_PREFIX
+NS_DEV_MAT_SRC_URL = NS_DEV_RELEASE + "src-materials-1.26.60.zip"
+NS_DEV_SHADERC_URL_PREFIX = NS_DEV_RELEASE + "shaderc-"
 SHADERC_PATH = os.path.join('tool', 'data', 'shaderc')
 if os.name == 'nt':
     SHADERC_PATH += ".exe"
@@ -63,7 +53,7 @@ def create_pack_manifest(config: dict) -> dict:
         'modules': [
             {
                 'type': 'resources',
-                'uuid': '9e46369c-8950-4bee-a9ba-9633c6ee64ac',
+                'uuid': '900f3d8b-37b4-465f-8f56-941687e36c35',
                 'version': config['version']
             }
         ],
@@ -113,5 +103,3 @@ def check_conf(console: Console):
         console.print("       Please run build setup again.", style="bold red")
 
     return conf
-
-

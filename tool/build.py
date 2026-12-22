@@ -47,8 +47,7 @@ def run(args):
                 output_folder=output_path,
                 material_patterns=materials_pattern,
                 shaderc_path=SHADERC_PATH,
-                defines=[MacroDefine.from_string(args.s)] if args.s else [],
-                max_workers=2
+                defines=[MacroDefine.from_string(args.s)] if args.s else []
             )
         except Exception as e:
             log: str = e.args[0]
