@@ -31,7 +31,7 @@
 #define NL_TONEMAP_TYPE 5              // 1:Exponential, 2:Reinhard, 3:Extended Reinhard, 4:ACES, 5:HSPE ACES, 6:HSPE Filmic
 #define NL_GAMMA 2.0                   // 0.3 low ~ 2.0 high (HSPE uses 2.0)
 //#define NL_EXPOSURE 1.3              // [toggle] 0.5 dark ~ 3.0 bright
-#define NL_SATURATION 1.35             // [toggle] 0.0 grayscale ~ 4.0 super saturated (HSPE block saturation)
+#define NL_SATURATION 1.45             // [toggle] 0.0 grayscale ~ 4.0 super saturated (HSPE block saturation)
 //#define NL_TINT                      // [toggle] enable light/dark tone tinting
 #define NL_TINT_LOW  vec3(0.3,0.5,1.4) // color tint for dark tone
 #define NL_TINT_HIGH vec3(1.4,0.7,0.3) // color tint for light tone
@@ -41,7 +41,7 @@
 #define NL_TORCHLIGHT_INTENSITY 1.0  // 0.5 weak ~ 3.0 bright
 #define NL_SHADOW_INTENSITY     0.9  // 0.0 no shadow ~ 1.0 strong shadow
 #define NL_SHADOW_QUALITY_STEPS       // [toggle] 1.16-style fine shadow gradient steps
-#define NL_MIN_LIGHTING_BOOST   1.5  // 1.0 minimal lighting boost for dark areas ~ 3.0 brighter dark areas
+#define NL_MIN_LIGHTING_BOOST   1.15 // 1.0 minimal lighting boost for dark areas ~ 3.0 brighter dark areas
 //#define NL_BLINKING_TORCH  // [toggle] flickering light
 #define NL_CLOUD_SHADOW      // [toggle] cloud shadow (simple clouds only)
 
@@ -57,7 +57,7 @@
 /* Sun/moon light color */
 #define NL_DAWN_SUNLIGHT_COL   vec3(1.25,0.55,0.58) // sunrise/sunset sunlight tint
 #define NL_NOON_SUNLIGHT_COL   vec3(1.08,0.84,0.62)
-#define NL_NIGHT_MOONLIGHT_COL vec3(0.004,0.01,0.07)
+#define NL_NIGHT_MOONLIGHT_COL vec3(0.002,0.005,0.035)
 
 /* Torch colors */
 #define NL_OVERWORLD_TORCH_COL  vec3(1.0,0.52,0.18)
@@ -144,9 +144,9 @@
 #define NL_DAY_ZENITH_COL    vec3(0.24,0.85,2.1)
 #define NL_DAY_HORIZON_COL   vec3(0.92,1.62,1.9)
 #define NL_DAY_EDGE_COL      vec3(1.5,1.65,1.75)
-#define NL_NIGHT_ZENITH_COL  vec3(0.024,0.12,0.23)   // deep cyan zenith (beta)
-#define NL_NIGHT_HORIZON_COL vec3(0.036,0.184,0.29)  // cyan horizon (beta)
-#define NL_NIGHT_EDGE_COL    vec3(0.048,0.23,0.33)   // bright cyan edge (beta)
+#define NL_NIGHT_ZENITH_COL  vec3(0.04,0.20,0.38)    // deep cyan zenith (beta)
+#define NL_NIGHT_HORIZON_COL vec3(0.06,0.30,0.48)    // cyan horizon (beta)
+#define NL_NIGHT_EDGE_COL    vec3(0.08,0.38,0.55)    // bright cyan edge (beta)
 /* Raat ke clouds ka fixed rang - halka cyan (din me asar nahi) */
 #define NL_NIGHT_CLOUD_COL   vec3(0.55,0.75,0.88)    // halka cyan night clouds
 #define NL_NIGHT_CLOUD_BLEND 0.65  // raat me kitna cyan mix ho
@@ -205,9 +205,9 @@
 #define NL_HSPE_DAY_HORIZON   vec3(0.16,0.68,1.05)
 #define NL_HSPE_DAY_ZENITH    vec3(0.14,0.48,0.85)
 // night (beta cyan - HSPE gradient ke saath)
-#define NL_HSPE_NIGHT_EDGE    vec3(0.06,0.38,0.43)
-#define NL_HSPE_NIGHT_HORIZON vec3(0.04,0.30,0.39)
-#define NL_HSPE_NIGHT_ZENITH  vec3(0.024,0.23,0.33)
+#define NL_HSPE_NIGHT_EDGE    vec3(0.10,0.62,0.72)
+#define NL_HSPE_NIGHT_HORIZON vec3(0.07,0.50,0.64)
+#define NL_HSPE_NIGHT_ZENITH  vec3(0.04,0.38,0.54)
 // dusk / dawn
 #define NL_HSPE_DUSK_EDGE     vec3(1.1,0.95,0.7)
 #define NL_HSPE_DUSK_HORIZON  vec3(1.0,1.0,1.0)

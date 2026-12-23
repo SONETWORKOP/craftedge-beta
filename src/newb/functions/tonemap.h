@@ -45,6 +45,8 @@ vec3 colorCorrection(vec3 col) {
 
   // gamma correction
   col = pow(col, vec3_splat(1.0/NL_GAMMA));
+  float lumC = dot(col, vec3(0.299, 0.587, 0.114));
+  col = mix(col, col * max(1.0 - (lumC - 0.18) * 0.35, 0.0), 0.25);
 
   #ifdef NL_SATURATION
     col = mix(vec3_splat(luminance(col)), col, NL_SATURATION);
