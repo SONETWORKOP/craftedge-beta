@@ -144,9 +144,9 @@
 #define NL_DAY_ZENITH_COL    vec3(0.24,0.85,2.1)
 #define NL_DAY_HORIZON_COL   vec3(0.92,1.62,1.9)
 #define NL_DAY_EDGE_COL      vec3(1.5,1.65,1.75)
-#define NL_NIGHT_ZENITH_COL  vec3(0.04,0.20,0.38)    // deep cyan zenith (beta)
-#define NL_NIGHT_HORIZON_COL vec3(0.06,0.30,0.48)    // cyan horizon (beta)
-#define NL_NIGHT_EDGE_COL    vec3(0.08,0.38,0.55)    // bright cyan edge (beta)
+#define NL_NIGHT_ZENITH_COL  vec3(0.06,0.30,0.55)    // deep cyan zenith (beta)
+#define NL_NIGHT_HORIZON_COL vec3(0.09,0.45,0.68)    // cyan horizon (beta)
+#define NL_NIGHT_EDGE_COL    vec3(0.12,0.55,0.78)    // bright cyan edge (beta)
 /* Raat ke clouds ka fixed rang - halka cyan (din me asar nahi) */
 #define NL_NIGHT_CLOUD_COL   vec3(0.55,0.75,0.88)    // halka cyan night clouds
 #define NL_NIGHT_CLOUD_BLEND 0.65  // raat me kitna cyan mix ho
@@ -205,9 +205,9 @@
 #define NL_HSPE_DAY_HORIZON   vec3(0.16,0.68,1.05)
 #define NL_HSPE_DAY_ZENITH    vec3(0.14,0.48,0.85)
 // night (beta cyan - HSPE gradient ke saath)
-#define NL_HSPE_NIGHT_EDGE    vec3(0.10,0.62,0.72)
-#define NL_HSPE_NIGHT_HORIZON vec3(0.07,0.50,0.64)
-#define NL_HSPE_NIGHT_ZENITH  vec3(0.04,0.38,0.54)
+#define NL_HSPE_NIGHT_EDGE    vec3(0.15,0.85,1.0)
+#define NL_HSPE_NIGHT_HORIZON vec3(0.10,0.70,0.90)
+#define NL_HSPE_NIGHT_ZENITH  vec3(0.06,0.55,0.75)
 // dusk / dawn
 #define NL_HSPE_DUSK_EDGE     vec3(1.1,0.95,0.7)
 #define NL_HSPE_DUSK_HORIZON  vec3(1.0,1.0,1.0)
