@@ -87,8 +87,8 @@
 
 // torch color
 #define NL_HSPE_TORCH_DAY    vec3(0.0,0.0,0.0)
-#define NL_HSPE_TORCH_NIGHT  vec3(2.0,1.3,0.0)
-#define NL_HSPE_TORCH_CAVE   vec3(3.0,1.35,0.0)
+#define NL_HSPE_TORCH_NIGHT  vec3(2.0,1.85,1.5)
+#define NL_HSPE_TORCH_CAVE   vec3(3.0,2.8,2.25)
 
 /* Fog - realistic atmospheric depth (beta) */
 #define NL_FOG 0.45               // [toggle] 0.1 subtle ~ 1.0 blend with sky completely
