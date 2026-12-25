@@ -118,7 +118,9 @@ vec4 nlWater(
     float opacity = 1.0-cosR;
     float op2 = opacity*opacity;
 
-    color.rgb = vec3_splat(NL_HSPE_WATER_BASE*NL_HSPE_WATER_BASE)*(1.0-0.8*fresnel);
+    vec3 waterGrad = mix(vec3(0.02,0.30,0.22), vec3(0.05,0.55,0.38), fresnel);
+    waterGrad = mix(waterGrad, vec3(0.25,0.85,0.65), op2*op2*0.6);
+    color.rgb = waterGrad*(1.0-0.8*fresnel);
     color.a = NL_HSPE_WATER_ALPHA + (1.0-NL_HSPE_WATER_ALPHA)*op2*op2;
   #else
     float fresnel = calculateFresnel(cosR, 0.07);

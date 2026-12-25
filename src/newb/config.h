@@ -264,7 +264,7 @@
 #define NL_HSPE_WATER_HEIGHT 0.05      // 0.01 calm ~ 0.2 high waves
 #define NL_HSPE_WATER_NORMAL_OFFSET 0.2 // wave sample distance
 #define NL_HSPE_WATER_SPEED 1.0        // 0.2 slow ~ 3.0 fast
-#define NL_HSPE_WATER_BASE 0.15        // 0.0 black water ~ 0.5 bright water
+#define NL_HSPE_WATER_BASE 0.28        // 0.0 black water ~ 0.5 bright water
 #define NL_HSPE_WATER_F0 0.25          // 0.04 less reflection ~ 0.5 mirror
 #define NL_HSPE_WATER_ALPHA 0.7        // 0.3 transparent ~ 1.0 opaque
 
