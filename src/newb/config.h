@@ -187,8 +187,8 @@
 #define NL_BIOME_FOG_EDGE_GAIN 1.15
 #define NL_BIOME_FOG_EDGE_FLOOR 0.05
 
-#define NL_END_ZENITH_COL    vec3(0.14,0.002,0.18)
-#define NL_END_HORIZON_COL   vec3(0.55,0.018,0.60)
+#define NL_END_ZENITH_COL    vec3(0.10,0.02,0.32)
+#define NL_END_HORIZON_COL   vec3(0.42,0.10,0.75)
 
 /* End black hole */
 #define NL_END_BLACK_HOLE
