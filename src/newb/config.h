@@ -52,7 +52,7 @@
 #define NL_NETHER_LAVA_HEIGHT 56.0
 #define NL_NETHER_LAVA_FADE 28.0
 #define NL_NETHER_LAVA_COL vec3(1.0,0.34,0.10)
-#define NL_END_AMBIENT    vec3(1.98,1.25,2.3)
+#define NL_END_AMBIENT    vec3(1.45,0.95,1.7)
 
 /* Sun/moon light color */
 #define NL_DAWN_SUNLIGHT_COL   vec3(1.25,0.55,0.58) // sunrise/sunset sunlight tint
@@ -186,8 +186,8 @@
 #define NL_BIOME_FOG_EDGE_GAIN 1.15
 #define NL_BIOME_FOG_EDGE_FLOOR 0.05
 
-#define NL_END_ZENITH_COL    vec3(0.20,0.003,0.26)
-#define NL_END_HORIZON_COL   vec3(0.78,0.025,0.85)
+#define NL_END_ZENITH_COL    vec3(0.14,0.002,0.18)
+#define NL_END_HORIZON_COL   vec3(0.55,0.018,0.60)
 
 /* End black hole */
 #define NL_END_BLACK_HOLE
@@ -418,7 +418,7 @@
 
 /* End reflection boost - End me pink mirror (beta) */
 #define NL_END_REFL_TINT vec3(1.25,0.20,0.95) // pink/magenta reflection tint
-#define NL_END_REFL_BOOST 1.45         // 1.0 = no change, zyada = brighter pink mirror
+#define NL_END_REFL_BOOST 1.15         // 1.0 = no change, zyada = brighter pink mirror
 
 /* Rain drop ripples on block surfaces (top faces, only while raining) */
 #define NL_RAIN_RIPPLE 1.0          // [toggle] 0.3 subtle ~ 1.5 strong ripples
