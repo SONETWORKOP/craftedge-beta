@@ -21,7 +21,6 @@ vec3 nlSkyCloudTint(vec3 cloudCol, vec3 skyDye, float dayFactor, float rainFacto
   #ifdef NL_CLOUD_SKY_TINT
     float nightF = 1.0 - smoothstep(-0.18, 0.02, dayFactor);
     float nightFactor = smoothstep(0.15, -0.15, dayFactor);
-    float nightModifier = mix(1.0, 0.12, nightFactor);
     float twilightFactor = 1.0 - smoothstep(0.0, 0.55, abs(dayFactor));
     twilightFactor *= twilightFactor * twilightFactor;
     twilightFactor *= mix(1.0, twilightFactor * twilightFactor, nightFactor);
@@ -33,8 +32,8 @@ vec3 nlSkyCloudTint(vec3 cloudCol, vec3 skyDye, float dayFactor, float rainFacto
     vec3 nightAmb = NL_NIGHT_CLOUD_COL*0.9;
     col = mix(col, nightAmb*max(cloudCol, vec3_splat(0.40)), nightF*NL_NIGHT_CLOUD_BLEND);
     col *= 1.0 - 0.28*nightF;
-    col *= nightModifier * nightRainDarken;
-    col += vec3(1.0, 0.55, 0.25) * twilightFactor * 0.15;
+    col *= nightRainDarken;
+    col += vec3(1.0, 0.55, 0.25) * twilightFactor * 0.08;
     float lum = dot(col, vec3(0.299, 0.587, 0.114));
     col = mix(col, vec3_splat(lum)*vec3(0.72, 0.76, 0.82), rainFactor*0.35);
     col = mix(col, vec3_splat(lum), rainMix * 0.35);

@@ -269,7 +269,7 @@ void main() {
     diffuse.rgb = nlUnderwaterScatter(diffuse.rgb, normalize(v_reflSun.xyz), uwWaterFlag);
   }
 
-  diffuse.rgb = colorCorrection(diffuse.rgb);
+  diffuse.rgb = colorCorrectionDay(diffuse.rgb, v_reflSun.w);
 
   gl_FragColor = diffuse;
 }

@@ -106,7 +106,7 @@ void main() {
       cloudCol *= 1.0 - 0.20 * rainFactor;
 
       float tightFade = smoothstep(0.0, 0.4, fadeFactor);
-      cloudCol = colorCorrection(cloudCol);
+      cloudCol = colorCorrectionDay(cloudCol, v_dayFactor);
       gl_FragColor = vec4(cloudCol, cloudAlpha * tightFade);
     #endif
   #endif

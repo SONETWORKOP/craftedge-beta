@@ -453,7 +453,7 @@ void main() {
       skyColor += NL_SHOOTING_STAR*nlRenderShootingStar(viewDir, env.fogCol, v_underwaterRainTimeDay.z)*nlStarNight;
     #endif
 
-    skyColor = colorCorrection(skyColor);
+    skyColor = colorCorrectionDay(skyColor, env.dayFactor);
 
     gl_FragColor = vec4(skyColor, 1.0);
   #else
