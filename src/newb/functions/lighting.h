@@ -162,6 +162,13 @@ vec3 nlLighting(
     }
   #endif
 
+  // sunrise/sunset: sirf lighting dark, sky pe asar nahi
+  if (!env.nether && !env.end && !env.underwater) {
+    float dawnLightF = 1.0 - env.dayFactor*env.dayFactor;
+    dawnLightF *= dawnLightF * dawnLightF;
+    light *= mix(1.0, NL_DAWN_LIGHT_DARKEN, dawnLightF);
+  }
+
   // torch light
   lum = luminance(light);
   if (hspeOn) {
@@ -267,6 +274,13 @@ vec3 nlEntityLighting(nl_skycolor skycol, nl_environment env, vec3 pos, vec4 nor
       light = mix(light, nrsLight, nrsLightMix);
     }
   #endif
+
+  // sunrise/sunset: sirf lighting dark, sky pe asar nahi
+  if (!env.nether && !env.end && !env.underwater) {
+    float dawnLightF = 1.0 - env.dayFactor*env.dayFactor;
+    dawnLightF *= dawnLightF * dawnLightF;
+    light *= mix(1.0, NL_DAWN_LIGHT_DARKEN, dawnLightF);
+  }
 
   // torch light
   vec3 torchColor;

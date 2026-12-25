@@ -42,6 +42,7 @@
 #define NL_SHADOW_INTENSITY     0.9  // 0.0 no shadow ~ 1.0 strong shadow
 #define NL_SHADOW_QUALITY_STEPS       // [toggle] 1.16-style fine shadow gradient steps
 #define NL_MIN_LIGHTING_BOOST   1.15 // 1.0 minimal lighting boost for dark areas ~ 3.0 brighter dark areas
+#define NL_DAWN_LIGHT_DARKEN 0.62 // sunrise/sunset pe sirf lighting dark (sky nahi)
 //#define NL_BLINKING_TORCH  // [toggle] flickering light
 #define NL_CLOUD_SHADOW      // [toggle] cloud shadow (simple clouds only)
 
