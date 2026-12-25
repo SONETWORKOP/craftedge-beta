@@ -139,9 +139,9 @@
 #define NL_ATMO_SUNSET vec3(1.21,0.9025,0.49)  // HSPE DUSK_EDGE*c2 sunset haze
 
 /* Sky colors - zenith=top, horizon=bottom */
-#define NL_DAWN_ZENITH_COL   vec3(0.1,0.4,0.7)   // original HSPE dawn zenith
-#define NL_DAWN_HORIZON_COL  vec3(3.0,0.4,0.4)   // original HSPE dawn horizon
-#define NL_DAWN_EDGE_COL     vec3(2.0,0.8,0.8)   // original HSPE dawn edge
+#define NL_DAWN_ZENITH_COL   vec3(0.18,0.32,0.68)   // dusky indigo zenith
+#define NL_DAWN_HORIZON_COL  vec3(2.6,0.95,0.35)    // warm orange horizon
+#define NL_DAWN_EDGE_COL     vec3(2.4,1.25,0.45)    // golden edge
 #define NL_DAY_ZENITH_COL    vec3(0.24,0.85,2.1)
 #define NL_DAY_HORIZON_COL   vec3(0.92,1.62,1.9)
 #define NL_DAY_EDGE_COL      vec3(1.5,1.65,1.75)
@@ -458,10 +458,10 @@
 #define NL_SKY_SUNSET_HORIZON vec3(1.0,0.55,0.2)
 #define NL_SKY_SUNSET_EDGE    vec3(1.0,0.5,0.2)
 #define NL_SKY_SUNRISE_MIX 1.0
-#define NL_SKY_SUNRISE_ZENITH  vec3(0.16,0.30,0.66)
-#define NL_SKY_SUNRISE_UPPER   vec3(0.48,0.40,0.80)
-#define NL_SKY_SUNRISE_HORIZON vec3(0.95,0.34,0.50)
-#define NL_SKY_SUNRISE_EDGE    vec3(1.00,0.50,0.62)
+#define NL_SKY_SUNRISE_ZENITH  vec3(0.18,0.32,0.68)
+#define NL_SKY_SUNRISE_UPPER   vec3(0.42,0.48,0.78)
+#define NL_SKY_SUNRISE_HORIZON vec3(1.05,0.52,0.28)
+#define NL_SKY_SUNRISE_EDGE    vec3(1.10,0.72,0.38)
 
 /* Sunrise/sunset darkness */
 #define NL_DUSK_DARKEN                 // [toggle] darken sky at sunrise/sunset
