@@ -60,11 +60,11 @@
 #define NL_NIGHT_MOONLIGHT_COL vec3(0.002,0.005,0.035)
 
 /* Torch colors */
-#define NL_OVERWORLD_TORCH_COL  vec3(1.0,0.52,0.18)
-#define NL_UNDERWATER_TORCH_COL vec3(1.0,0.52,0.18)
-#define NL_NETHER_TORCH_COL     vec3(1.0,0.45,0.14)
+#define NL_OVERWORLD_TORCH_COL  vec3(1.0,0.92,0.75)
+#define NL_UNDERWATER_TORCH_COL vec3(1.0,0.92,0.75)
+#define NL_NETHER_TORCH_COL     vec3(1.0,0.85,0.62)
 #define NL_NETHER_TORCH_LOW_COL vec3(0.55,0.12,0.03)
-#define NL_END_TORCH_COL        vec3(1.0,0.52,0.18)
+#define NL_END_TORCH_COL        vec3(1.0,0.92,0.75)
 
 /* HSPE world light (ported from HSPE shader) */
 #define NL_HSPE_LIGHT                // [toggle] use HSPE light/shadow/torch colors
